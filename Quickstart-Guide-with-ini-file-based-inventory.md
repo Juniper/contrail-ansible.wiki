@@ -77,7 +77,7 @@ cd playbooks
 vi inventory/my-inventory.ini
 ```
 
-* Set the contrail-repo to controller node ip
+* Set the contrail-repo to controller node ip in inventory/my-inventory/hosts ONLY when cloud_orchestrator = mesos
 ```
 [contrail-repo]
 192.168.0.72 
@@ -90,6 +90,11 @@ contrail_version=4.0.0.0-3013
 vrouter_physical_interface=eth0 or interface name hosting the compute ip address
 ```
 * Update contrail_compute_mode if you want to setup contrail-agent as containers
+
+* Update docker_py_pkg_install_method to pip
+```
+docker_py_pkg_install_method: pip
+``` 
 
 * OPTIONAL - only required if you want to use ubuntu 16.04 containers for kube-manager, mesos-manager
   * Update/uncomment [all:vars] section with following variable
