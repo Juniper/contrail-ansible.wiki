@@ -74,7 +74,7 @@ cd playbooks
 vi inventory/my-inventory/hosts
 ```
 
-* Set the contrail-repo to controller node ip in inventory/my-inventory/hosts
+* Set the contrail-repo to controller node ip in inventory/my-inventory/hosts ONLY when cloud_orchestrator = mesos
 ```
 [contrail-repo]
 192.168.0.72 
