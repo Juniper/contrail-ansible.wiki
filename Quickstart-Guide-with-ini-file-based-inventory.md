@@ -93,7 +93,7 @@ vrouter_physical_interface=eth0 or interface name hosting the compute ip address
 
 * Update docker_py_pkg_install_method to pip
 ```
-docker_py_pkg_install_method: pip
+docker_py_pkg_install_method = pip
 ``` 
 
 * OPTIONAL - only required if you want to use ubuntu 16.04 containers for kube-manager, mesos-manager
