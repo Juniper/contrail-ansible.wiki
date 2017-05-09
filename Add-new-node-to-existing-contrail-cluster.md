@@ -71,5 +71,8 @@ $ docker exec <container name> contrailctl config sync -c <component name>
 $ docker exec controller contrailctl config sync -c controller
 ```
 
+#### Note:
+Removal of contrail nodes require lot more coordination to provide scripts to do it automatically. This is work in progress. Pl contact JTAC if this is needed.
+
 # Reference
 * [contrailctl configurations](https://github.com/Juniper/contrail-docker/tree/master/tools/python-contrailctl/examples/configs)
