@@ -58,10 +58,10 @@ git clone https://github.com/Juniper/contrail-ansible.git
 Below example shows a registry on 10.84.34.155:5000 - your registry may be different
 
 URL to see all containers available within the docker registry
-http://10.84.34.155:5000/v2/_catalog
+http://10.84.5.71:5000/v2/_catalog
 
 URL to see versions available for contrail-controller-u14.04 container in the registry
-http://10.84.34.155:5000/v2/contrail-controller-u14.04/tags/list
+http://10.84.5.71:5000/v2/contrail-controller-ubuntu14.04/tags/list
 
 #### Step 5: Update inventory file (my-inventory)
 
