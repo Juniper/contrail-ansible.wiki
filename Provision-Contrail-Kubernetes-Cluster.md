@@ -28,3 +28,10 @@ Contrail components are shared between the two clusters. Ansible will only provi
 *   site.yml is the ansible play
 
 # Inventory Files
+
+  There are two inventory files in a directory based provisioning:
+*   inventory/my-inventory/hosts
+
+*   inventory/my-inventory/group_vars/all.yml
+
+  
