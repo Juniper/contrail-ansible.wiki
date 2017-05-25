@@ -22,3 +22,6 @@ Contrail components are shared between the two clusters. Ansible will only provi
   
   **ansible-playbook -i inventory/my-inventory site.yml**
    
+  where:
+  inventory/my-inventory  is where the inventory files are located.
+  site.yml is the ansible play
