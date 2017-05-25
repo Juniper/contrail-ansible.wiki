@@ -6,4 +6,10 @@ The inventory files in this repo expose all required knobs and levers required b
 
 NOTE: The scope of contrail-ansible will only be to provision contrail part of our Kubernetes solution. The Kubernetes cluster itself should be provisioned indepedently, as per guidelines laid out by the kubernetes project.
 
-# Supported modes of Contrail-Kubernetes cluster
+# Contrail-Kubernetes cluster - Supported Modes
+
+There are two modes in which Contrail-Kubernetes solution can be provisioned:
+
+*** Stand-alone Contrail-Kubernetes cluster**
+*** Nested Contrail-Kubernetes cluster**
+
