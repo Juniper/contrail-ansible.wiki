@@ -67,12 +67,12 @@ NOTE: This repo is required only nested contrail-kubernetes cluster provisioning
 * **[kubernetes-contrail-controllers]**
 
   List of nodes with pre-existing contrail-controller container/processes to which contrail-kibe-manager should connect to.
-  NOTE: This is only required nested contrail-kubernetes cluster provisioning.
+  NOTE: This is only required in nested contrail-kubernetes cluster provisioning.
 
 * **[kubernetes-contrail-analytics]**
 
   List of nodes with pre-existing contrail-analytics container/processes to which contrail-kibe-manager should connect to.
-  NOTE: This is only required nested contrail-kubernetes cluster provisioning.
+  NOTE: This is only required in nested contrail-kubernetes cluster provisioning.
 
 ### __Example inventory/my-inventory/hosts__
 
@@ -130,13 +130,13 @@ In addition to other config and knobs in this file, the following are of interes
   
   Keystone authentication info.
 
-  NOTE: This is only required nested contrail-kubernetes cluster provisioning.
+  NOTE: This is only required in nested contrail-kubernetes cluster provisioning.
 
 * **nested_cluster_private_network: "< cluster-private-CIDR >"**
 
   The IP subnet reserved for use by kubernetes for internal cluster management and housekeeping.
   The user of ansible is responsible to make sure this CIDR does not collide with existing CIDR's in the virtual-network.
-  NOTE: This is only required nested contrail-kubernetes cluster provisioning.
+  NOTE: This is only required in nested contrail-kubernetes cluster provisioning.
 
 * **kubernetes_cluster_name:< cluster-name >**
 
@@ -156,7 +156,7 @@ In addition to other config and knobs in this file, the following are of interes
 * **nested_mode: true**
 
   Knob to enable nested provisioning of a kubernetes cluster.
-  NOTE: This is only required nested contrail-kubernetes cluster provisioning.
+  NOTE: This is only required in nested contrail-kubernetes cluster provisioning.
 
 * **kubernetes_public_fip_pool: {domain: <>, project: <>, network: <>, name: <>}**
 
