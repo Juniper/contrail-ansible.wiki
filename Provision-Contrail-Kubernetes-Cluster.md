@@ -34,4 +34,23 @@ Contrail components are shared between the two clusters. Ansible will only provi
 
 *   inventory/my-inventory/group_vars/all.yml
 
+## inventory/my-inventory/hosts
+
+Following are the knobs of interest:
+
+* [contrail-repo]
+
+* [contrail-controllers]
+
+* [contrail-analyticsdb]
+
+* [contrail-analytics]
+
+* [contrail-compute]
+
+* [kubernetes-contrail-controllers]
+
+* [kubernetes-contrail-analytics]
+
+
   
