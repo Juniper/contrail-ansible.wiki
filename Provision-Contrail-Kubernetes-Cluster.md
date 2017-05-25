@@ -10,6 +10,6 @@ NOTE: The scope of contrail-ansible will only be to provision contrail part of o
 
 There are two modes in which Contrail-Kubernetes solution can be provisioned:
 
-*** Stand-alone Contrail-Kubernetes cluster**
-*** Nested Contrail-Kubernetes cluster**
+** Stand-alone Contrail-Kubernetes cluster**
+** Nested Contrail-Kubernetes cluster**
 
