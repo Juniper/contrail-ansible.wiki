@@ -122,58 +122,58 @@ In addition to other config and knobs in this file, the following are of interes
 
   Specifies orchestrator type. This should be kubernetes.
 
-* **contrail_compute_mode: "<container/bare_metal>"**
+* **contrail_compute_mode: "< container/bare_metal >"**
    
   Specifies if the contrail components should be run as containers or as processes on a bare metal server.
    
-* **keystone_config: **{ip: <ip>, admin_password: <passwd>, admin_user: <username>, admin_tenant: <tenant-name>}
+* **keystone_config: {ip: < ip >, admin_password: < passwd >, admin_user: < username >, admin_tenant: < tenant-name >}**
   
   Keystone authentication info.
 
-* **nested_cluster_private_network:** "<cluster-private-CIDR>"
+* **nested_cluster_private_network: "< cluster-private-CIDR >"**
 
   The IP subnet reserved for use by kubernetes for internal cluster management and housekeeping.
   The user of ansible is responsible to make sure this CIDR does not collide with existing CIDR's in the virtual-network.
   NOTE: This is only required nested contrail-kubernetes cluster provisioning.
 
-* **kubernetes_cluster_name:**<cluster-name>
+* **kubernetes_cluster_name:< cluster-name >**
 
   Name of the kubernetes cluster being provisioned.
 
-* **nested_cluster_network: **{domain: <name>, project: <name>, name: <name>}
+* **nested_cluster_network: {domain: < name >, project: < name >, name: < name >}**
   
   Virtual Network in which the Kubernetes cluster should be provisioned.
 
   NOTE: This is primarily meant to be used with nested contrail-kubernetes cluster provisioning.
         In a nested mode, this network SHOULD be the network to which the virtual machines's, that hosts the kubernetes cluster, belong to.
 
-* **kubernetes_access_token:** <token>
+* **kubernetes_access_token: < token >**
 
   RBAC token to connect to Kuberenetes API server.
 
-* **nested_mode: **true
+* **nested_mode: true**
 
   Knob to enable nested provisioning of a kubernetes cluster.
   NOTE: This is only required nested contrail-kubernetes cluster provisioning.
 
-* **kubernetes_public_fip_pool:** {domain: <>, project: <>, network: <>, name: <>}
+* **kubernetes_public_fip_pool: {domain: <>, project: <>, network: <>, name: <>}**
 
   Kubernetes FloatingIpPool to be used for service/ingress.
 
-* **kubernetes_cluster_project:** {domain: <>, project: <>}
+* **kubernetes_cluster_project: {domain: <>, project: <>}**
 
   Fq-name of Contrail project within with this kubernetes cluster should be provisioned.
 
-* **kubernetes_pod_subnet:** "<CIDR>"
+* **kubernetes_pod_subnet: "< CIDR >"**
 
   Pod subnet to be used by kubernetes cluster. If not specified, a default value of 10.32.0.0/12 is inferred.
 
-* **kubernetes_service_subnet:** "<CIDR>"
+* **kubernetes_service_subnet: " < CIDR > "**
 
   Service subnet to be used by kubernetes cluster. If not specified, a default value of 10.96.0.0/12 is inferred.
 
   NOTE: If configuring a custom service subnet, please ensure kubelet config is also updated with this service subnet info.
 
-* **kubernetes_api_server:** <IP>
+* **kubernetes_api_server: < IP >**
 
   Node where kubernetes-api server is running.
