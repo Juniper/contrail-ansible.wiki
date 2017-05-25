@@ -6,7 +6,7 @@ The inventory files in this repo expose all required knobs and levers required b
 
 NOTE: The scope of contrail-ansible will only be to provision contrail part of our Kubernetes solution. The Kubernetes cluster itself should be provisioned indepedently, as per guidelines laid out by the kubernetes project.
 
-# Contrail-Kubernetes cluster - Supported Modes
+# __Contrail-Kubernetes cluster - Supported Modes__
 
 There are two modes in which Contrail-Kubernetes solution can be provisioned:
 
@@ -17,7 +17,7 @@ There are two modes in which Contrail-Kubernetes solution can be provisioned:
   In this mode, Contrail provides networking for a Kubernetes cluster that is provisioned on an Openstack cluster.
 Contrail components are shared between the two clusters. Ansible will only provision Contrail components that directly interface with Kubernetes api server. All other Contrail components are shared between Openstack and Kubernetes clusters.
 
-# Provision a Contrail - Kubernetes cluster
+# __Provision a Contrail - Kubernetes cluster__
   The following ansible play will install Contrail-Kubernets cluster.
   
   **ansible-playbook -i inventory/my-inventory site.yml**
@@ -27,14 +27,14 @@ Contrail components are shared between the two clusters. Ansible will only provi
 
 *   site.yml is the ansible play
 
-# Inventory Files
+# __Inventory Files__
 
   There are two inventory files in a directory based provisioning:
 *   inventory/my-inventory/hosts
 
 *   inventory/my-inventory/group_vars/all.yml
 
-## inventory/my-inventory/hosts
+## __inventory/my-inventory/hosts__
 
 Following are the knobs of interest:
 
@@ -74,4 +74,4 @@ NOTE: This repo is required only nested contrail-kubernetes cluster provisioning
   List of nodes with pre-existing contrail-analytics container/processes to which contrail-kibe-manager should connect to.
   NOTE: This is only required nested contrail-kubernetes cluster provisioning.
 
-  
+### __Example inventory/my-inventory/hosts__
