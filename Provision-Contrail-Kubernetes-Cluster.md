@@ -164,6 +164,9 @@ In addition to other config and knobs in this file, the following are of interes
 
   Fq-name of Contrail project within with this kubernetes cluster should be provisioned.
 
+  NOTE: If not configured, following default project fq-name is inferred:
+        kubernetes_cluster_project: {domain: defaul-domain, project: default}
+
 * **kubernetes_pod_subnet: "< CIDR >"**
 
   Pod subnet to be used by kubernetes cluster. If not specified, a default value of 10.32.0.0/12 is inferred.
@@ -181,7 +184,44 @@ In addition to other config and knobs in this file, the following are of interes
 ### __Example inventory/my-inventory/group_vars/all.yml__
 
 #### __Stand-alone Contrail-Kubernetes cluster__
+```
+docker_registry: 10.84.34.155:5000
+docker_registry_insecure: True
+docker_install_method: package
+docker_py_pkg_install_method: pip
 
+# ansible connection details
+ansible_user: root
+ansible_become: true
+ansible_ssh_private_key_file: ~/.ssh/id_rsa
+
+contrail_compute_mode: container
+
+os_release: ubuntu14.04
+
+# contrail version
+contrail_version: 4.0.0.0-3058
+
+cloud_orchestrator: kubernetes
+
+# vrouter physical interface
+vrouter_physical_interface: enp6s0f0
+
+# global_config:
+
+# To configure custom webui http port
+webui_config: {http_listen_port: 8085}
+
+# Name of the kubernetes cluster being provisioned.
+kubernetes_cluster_name: k8s5
+
+# Access token to connect to Kuberenetes API server.
+kubernetes_access_token: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubmFtZSI6ImRlZmF1bHQtdG9rZW4tcTUzYmYiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC5uYW1lIjoiZGVmYXVsdCIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6ImVhNzE1YjJkLTJhYWUtMTFlNy1iZmJmLTAyMWQwOTNhMzRkMSIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDpkZWZhdWx0OmRlZmF1bHQifQ.Kj0-NYBopRc8rMsX4NnKpJa570k2iamPOgCTdj3d93MW20girt4IgdAmR4v4kifQO-h5eYGVlfA3ftkPuWb5GbHDz9x7BoYc7b759i2cuX3AmtbCl5kNcbGY7_7JPIDkMHwwRj7FK7Y57eEFTstCxcpR4itqxzsRi7jc0nrrcbDkvlOkDhA93ID4ChPwE2PcsAf_LV9ds-gSzuyPIQt0qdxnQvI262AjgeNowbQhkYguoqZWJIE--AwpgSE0NiNpjcxiUx1HC2uaRSP3g9mMr2g4YQHRjxJwuz3fUkaSRNZyQEpyE5G5WKXTefc7h52R5Kphn2nT9gg6x175mrrnNQ
+
+# Kubernetes API server IP.
+kubernetes_api_server: 10.84.27.16
+
+```
 #### __Nested Contrail-Kubernetes cluster__
 
 ```
