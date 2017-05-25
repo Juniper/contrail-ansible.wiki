@@ -45,17 +45,17 @@ This repo will be used by other nodes on installing any packages in the node.
 Setting up contrail-cni need this repo enabled
 NOTE: This repo is required only nested contrail-kubernetes cluster provisioning.
 
-* [contrail-controllers]
+* **[contrail-controllers]**
 
-* [contrail-analyticsdb]
+* **[contrail-analyticsdb]**
 
-* [contrail-analytics]
+* **[contrail-analytics]**
 
-* [contrail-compute]
+* **[contrail-compute]**
 
-* [kubernetes-contrail-controllers]
+* **[kubernetes-contrail-controllers]**
 
-* [kubernetes-contrail-analytics]
+* **[kubernetes-contrail-analytics]**
 
 
   
