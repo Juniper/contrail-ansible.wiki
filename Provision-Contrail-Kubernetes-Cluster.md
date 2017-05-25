@@ -75,3 +75,20 @@ NOTE: This repo is required only nested contrail-kubernetes cluster provisioning
   NOTE: This is only required nested contrail-kubernetes cluster provisioning.
 
 ### __Example inventory/my-inventory/hosts__
+```
+[contrail-controllers]
+10.84.27.16
+
+[contrail-analyticsdb]
+10.84.27.16
+
+[contrail-analytics]
+10.84.27.16
+
+[contrail-kubernetes]
+10.84.27.16
+
+[contrail-compute]
+10.84.23.37
+
+```
