@@ -181,45 +181,27 @@ In addition to other config and knobs in this file, the following are of interes
 ### __Example inventory/my-inventory/group_vars/all.yml__
 
 #### __Stand-alone Contrail-Kubernetes cluster__
+
+#### __Nested Contrail-Kubernetes cluster__
+
 ```
-###################################################
-# Docker configurations
-##
-# docker registry
 docker_registry: 10.84.34.155:5000
 docker_registry_insecure: True
-
-# install docker from package rather than installer from get.docker.com which is default method
 docker_install_method: package
-
 docker_py_pkg_install_method: pip
-
-###################################################
-# Ansible specific vars
-##
 
 # ansible connection details
 ansible_user: root
 ansible_become: true
 ansible_ssh_private_key_file: ~/.ssh/id_rsa
 
-###################################################
-# Common settings for contrail
-##
-
-# contrail_compute_mode - the values are bare_metal to have bare_metal agent setup and "container" for agent container
-# default is bare_metal
 contrail_compute_mode: container
 
-# os_release - operating system release - ubuntu 14.04 - ubuntu14.04, ubuntu 16.04 - ubuntu16.04, centos 7.1 - centos7.1, centos 7.2 - centos7.2
 os_release: ubuntu14.04
 
 # contrail version
 contrail_version: 4.0.0.0-3058
 
-# cloud_orchestrator - cloud orchestrators to be setup
-# Valid cloud orchestrators:
-# kubernetes, mesos, openstack, openshift
 cloud_orchestrator: kubernetes
 
 # vrouter physical interface
@@ -230,9 +212,6 @@ vrouter_physical_interface: enp6s0f0
 # To configure custom webui http port
 webui_config: {http_listen_port: 8085}
 
-###################################################
-# Openstack specific configuration
-##
 keystone_config: {ip: 10.84.29.27, admin_password: c0ntrail123, admin_user: admin, admin_tenant: admin}
 
 ###################################################
