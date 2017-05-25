@@ -115,3 +115,32 @@ NOTE: This repo is required only nested contrail-kubernetes cluster provisioning
 ```
 
 ## __inventory/my-inventory/group_vars/all.yml__
+
+In addition to other config and knobs in this file, the following are of interest for Contrail-kubernetes provisioning:
+
+* cloud_orchestrator: kubernetes
+
+* contrail_compute_mode: "container"
+
+* keystone_config: {ip: <ip>, admin_password: <passwd>, admin_user: <username>, admin_tenant: <tenant-name>}
+
+* nested_cluster_private_network: "<cluster-private-CIDR>"
+
+* kubernetes_cluster_name:<cluster-name>
+
+* nested_cluster_network: {domain: <name>, project: <name>, name: <name>}
+
+* kubernetes_access_token: <token>
+
+* nested_mode: true
+
+* kubernetes_public_fip_pool: {domain: <>, project: <>, network: <>, name: <>}
+
+* kubernetes_cluster_project: {domain: <>, project: <>}
+
+* kubernetes_pod_subnet: "<CIDR>"
+
+* kubernetes_service_subnet: "<CIDR>"
+
+* kubernetes_api_server: <IP>
+
