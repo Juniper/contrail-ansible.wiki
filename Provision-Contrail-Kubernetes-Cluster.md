@@ -130,6 +130,8 @@ In addition to other config and knobs in this file, the following are of interes
   
   Keystone authentication info.
 
+  NOTE: This is only required nested contrail-kubernetes cluster provisioning.
+
 * **nested_cluster_private_network: "< cluster-private-CIDR >"**
 
   The IP subnet reserved for use by kubernetes for internal cluster management and housekeeping.
@@ -165,7 +167,7 @@ In addition to other config and knobs in this file, the following are of interes
   Fq-name of Contrail project within with this kubernetes cluster should be provisioned.
 
   NOTE: If not configured, following default project fq-name is inferred:
-        kubernetes_cluster_project: {domain: defaul-domain, project: default}
+        kubernetes_cluster_project: {domain: default-domain, project: default}
 
 * **kubernetes_pod_subnet: "< CIDR >"**
 
