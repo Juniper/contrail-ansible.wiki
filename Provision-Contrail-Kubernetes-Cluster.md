@@ -11,6 +11,9 @@ NOTE: The scope of contrail-ansible will only be to provision contrail part of o
 There are two modes in which Contrail-Kubernetes solution can be provisioned:
 
 *  **Stand-alone Contrail-Kubernetes cluster**
+   In this mode, Contrail provides networking to stand-alone Kubernetes cluster. Contrail components are provisioned and dedicated to the management of this cluster.
 
 *  **Nested Contrail-Kubernetes cluster**
+  In this mode, Contrail provides networking for a Kubernetes cluster that is provisioned on an Openstack cluster.
+Contrail components are shared between the two clusters. Ansible will only provision Contrail components that directly interface with Kubernetes api server. All other Contrail components are shared between Openstack and Kubernetes clusters.
 
