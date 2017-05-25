@@ -39,6 +39,10 @@ Contrail components are shared between the two clusters. Ansible will only provi
 Following are the knobs of interest:
 
 * [contrail-repo]
+List of hosts where contrail apt or yum repo container will be started.
+This repo will be used by other nodes on installing any packages in the node.
+Setting up contrail-cni need this repo enabled
+NOTE: This repo is required only nested contrail-kubernetes cluster provisioning.
 
 * [contrail-controllers]
 
