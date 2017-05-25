@@ -20,5 +20,5 @@ Contrail components are shared between the two clusters. Ansible will only provi
 # Provision a Contrail - Kubernetes cluster
   The following ansible play will install Contrail-Kubernets cluster.
   
-**  ansible-playbook -i inventory/my-inventory site.yml **
+  **ansible-playbook -i inventory/my-inventory site.yml**
    
