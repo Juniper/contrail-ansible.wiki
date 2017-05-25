@@ -113,3 +113,5 @@ NOTE: This repo is required only nested contrail-kubernetes cluster provisioning
 10.84.29.27
 
 ```
+
+## __inventory/my-inventory/group_vars/all.yml__
