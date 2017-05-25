@@ -18,7 +18,7 @@ There are two modes in which Contrail-Kubernetes solution can be provisioned:
 Contrail components are shared between the two clusters. Ansible will only provision Contrail components that directly interface with Kubernetes api server. All other Contrail components are shared between Openstack and Kubernetes clusters.
 
 # __Provision a Contrail - Kubernetes cluster__
-  The following ansible play will install Contrail-Kubernets cluster.
+  The following ansible play will install Contrail-Kubernetes cluster.
   
   **ansible-playbook -i inventory/my-inventory site.yml**
    
