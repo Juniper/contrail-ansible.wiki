@@ -47,23 +47,26 @@ NOTE: This repo is required only nested contrail-kubernetes cluster provisioning
 
 * **[contrail-controllers]**
 
-List of hosts where contrail-controller/contrail-kuber-manager container/processes are to be provisioned.
+  List of hosts where contrail-controller/contrail-kuber-manager container/processes are to be provisioned.
 
 * **[contrail-analyticsdb]**
-List of hosts where contrail-analyticsdb container/process is to be provisioned.
-NOTE: This is useful only in stand-alone Contrail-Kubernetes cluster.
+  List of hosts where contrail-analyticsdb container/process is to be provisioned.
+  NOTE: This is useful only in stand-alone Contrail-Kubernetes cluster.
 
 * **[contrail-analytics]**
-List of hosts where contrail-analytics container/process is to be provisioned.
-NOTE: This is useful only in stand-alone Contrail-Kubernetes cluster.
+  List of hosts where contrail-analytics container/process is to be provisioned.
+  NOTE: This is useful only in stand-alone Contrail-Kubernetes cluster.
 
 * **[contrail-compute]**
-List of hosts which are to be provisioned as kubernetes compute/minion nodes.
-Contrail vrouter/vrouter-agent/CNI will be provisioned on these nodes.
+  List of hosts which are to be provisioned as kubernetes compute/minion nodes.
+  Contrail vrouter/vrouter-agent/CNI will be provisioned on these nodes.
 
 * **[kubernetes-contrail-controllers]**
+  List of nodes with pre-existing contrail-controller container/processes to which contrail-kibe-manager should connect to.
+  NOTE: This is only required nested contrail-kubernetes cluster provisioning.
 
 * **[kubernetes-contrail-analytics]**
-
+  List of nodes with pre-existing contrail-analytics container/processes to which contrail-kibe-manager should connect to.
+  NOTE: This is only required nested contrail-kubernetes cluster provisioning.
 
   
