@@ -129,22 +129,12 @@ In addition to other config and knobs in this file, the following are of interes
 | kubernetes_access_token | <sub>< token ></sub> | <sub> None </sub> | <sub> Both </sub> | <sub> RBAC token to connect to Kuberenetes API server. </sub>|
 | nested_mode | <sub>true</sub> | <sub>None</sub> | <sub>Nested</sub> | <sub> Knob to enable nested provisioning of a kubernetes cluster. </sub>|
 | kubernetes_public_fip_pool | <sub>{domain: <>, project: <>, network: <>, name: <>}</sub> | <sub>None</sub> | <sub>Both</sub> | <sub>Kubernetes FloatingIpPool to be used for service/ingress.</sub>|
+| kubernetes_cluster_project | <sub>{domain: <>, project: <>}</sub>|<sub>{domain: default-domain, project: default}</sub>| <sub>Both</sub> | <sub>Fq-name of Contrail project within with this kubernetes cluster should be provisioned.</sub>|
 
 
 
 
 
-
-* **kubernetes_public_fip_pool: {domain: <>, project: <>, network: <>, name: <>}**
-
-  Kubernetes FloatingIpPool to be used for service/ingress.
-
-* **kubernetes_cluster_project: {domain: <>, project: <>}**
-
-  Fq-name of Contrail project within with this kubernetes cluster should be provisioned.
-
-  NOTE: If not configured, following default project fq-name is inferred:
-        kubernetes_cluster_project: {domain: default-domain, project: default}
 
 * **kubernetes_pod_subnet: "< CIDR >"**
 
