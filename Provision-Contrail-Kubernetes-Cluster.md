@@ -117,14 +117,14 @@ NOTE: This repo is required only nested contrail-kubernetes cluster provisioning
 ## __inventory/my-inventory/group_vars/all.yml__
 
 In addition to other config and knobs in this file, the following are of interest for Contrail-kubernetes provisioning:
-
+<sub>
 | Knob | Value | Default | Cluster-Mode | Description |
 | --- | --- | --- | --- | --- |
 | cloud_orchestrator | Kubernetes | None | Both | Specifies orchestrator type. |
 | contrail_compute_mode | container/bare_metal | bare_metal | Both | <sub>Specifies if the contrail components should be run as containers or as processes on a bare metal server </sub>|
 | keystone_config | ip/passwd/user/tenant | None | Nested |  Keystone authentication info. |
 | nested_cluster_private_network | "< cluster-private-CIDR >" | None | Nested | The IP subnet reserved for use by kubernetes for internal cluster management and housekeeping. The user of ansible is responsible to make sure this CIDR does not collide with existing CIDR's in the virtual-network.|
-
+</sub>
 * **cloud_orchestrator: kubernetes**
 
   Specifies orchestrator type. This should be kubernetes.
