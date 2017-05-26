@@ -10,8 +10,8 @@ NOTE: The scope of contrail-ansible will only be to provision contrail part of o
 
 There are two modes in which Contrail-Kubernetes solution can be provisioned:
 
-*  **Stand-alone Contrail-Kubernetes cluster**
-   In this mode, Contrail provides networking to stand-alone Kubernetes cluster. Contrail components are provisioned and dedicated to the management of this cluster.
+*  **Bare-Metal Contrail-Kubernetes cluster**
+   In this mode, Contrail provides networking to bare-metal Kubernetes cluster. Contrail components are provisioned and dedicated to the management of this cluster.
 
 *  **Nested Contrail-Kubernetes cluster**
   In this mode, Contrail provides networking for a Kubernetes cluster that is provisioned on an Contail-Openstack cluster.
@@ -39,16 +39,16 @@ Contrail components are shared between the two clusters. Ansible will only provi
 Following are the knobs of interest:
 
 ```
-Cluster-Mode: Both   --> Applicable to Stand-alone and Nested clusters.
-              Stand-alone --> Applicable only to a Stand-alone cluster.
+Cluster-Mode: Both   --> Applicable to Bare-Metal and Nested clusters.
+              Bare-Metal --> Applicable only to a Bare-Metal cluster.
               Nested --> Applicable only to Nested cluster.
 ```
 | Knob | Cluster-Mode | Description |
 | --- | --- | --- |
 | contrail-repo | <sub>Nested</sub> | <sub> List of hosts where contrail apt or yum repo container will be started.This repo will be used by other nodes on installing any packages in the node. Setting up contrail-cni need this repo enabled</sub> |
-| contrail-controllers | <sub>Stand-alone</sub> | <sub>List of hosts where contrail-controller container/processes are to be provisioned.</sub> |
-| contrail-analyticsdb| <sub>Stand-alone</sub> | <sub>List of hosts where contrail-analyticsdb container/process is to be provisioned.</sub> |
-| contrail-analytics| <sub>Stand-alone</sub> | <sub>List of hosts where contrail-analytics container/process is to be provisioned.</sub> |
+| contrail-controllers | <sub>Bare-metal</sub> | <sub>List of hosts where contrail-controller container/processes are to be provisioned.</sub> |
+| contrail-analyticsdb| <sub>Bare-metal</sub> | <sub>List of hosts where contrail-analyticsdb container/process is to be provisioned.</sub> |
+| contrail-analytics| <sub>Bare-metal</sub> | <sub>List of hosts where contrail-analytics container/process is to be provisioned.</sub> |
 | contrail-kubernetes| <sub>Both</sub> | <sub>Node where contrail-kube-manager container/process is to be run.</sub> |
 | contrail-compute| <sub>Both</sub> | <sub>List of hosts which are to be provisioned as kubernetes compute/minion nodes. Contrail vrouter/vrouter-agent/CNI will be provisioned on these nodes.</sub> |
 | kubernetes-contrail-controllers| <sub>Nested</sub> | <sub>List of nodes with pre-existing contrail-controller container/processes to which contrail-kube-manager should connect to.</sub> |
@@ -56,7 +56,7 @@ Cluster-Mode: Both   --> Applicable to Stand-alone and Nested clusters.
 
 ### __Example inventory/my-inventory/hosts__
 
-#### __Stand-alone Contrail-Kubernetes cluster__
+#### __Bare-Metal Contrail-Kubernetes cluster__
 ```
 [contrail-controllers]
 10.84.27.16
@@ -100,7 +100,7 @@ In addition to other config and knobs in this file, the following are of interes
 
 ```
 Cluster-Mode: Both        --> Applicable to Bare-metal and Nested cluster.
-              Stand-alone --> Applicable only to a Stand-alone cluster.
+              Bare-Metal --> Applicable only to a  cluster.
               Nested      --> Applicable only to Nested cluster.
 ```
 | Knob | Value | Default | Cluster-Mode | Description |
@@ -121,7 +121,7 @@ Cluster-Mode: Both        --> Applicable to Bare-metal and Nested cluster.
 
 ### __Example inventory/my-inventory/group_vars/all.yml__
 
-#### __Stand-alone Contrail-Kubernetes cluster__
+#### __Bare-Metal Contrail-Kubernetes cluster__
 ```
 docker_registry: 10.84.34.155:5000
 docker_registry_insecure: True
