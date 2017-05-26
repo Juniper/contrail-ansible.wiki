@@ -118,6 +118,11 @@ NOTE: This repo is required only nested contrail-kubernetes cluster provisioning
 
 In addition to other config and knobs in this file, the following are of interest for Contrail-kubernetes provisioning:
 
+| Knob | Value | Default | Description |
+| --- | --- | --- | --- |
+| cloud_orchestrator | Kubernetes | None | Specifies orchestrator type. |
+| git diff | Show file differences that haven't been staged |
+
 * **cloud_orchestrator: kubernetes**
 
   Specifies orchestrator type. This should be kubernetes.
