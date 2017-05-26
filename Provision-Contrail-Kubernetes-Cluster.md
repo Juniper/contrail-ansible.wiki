@@ -38,16 +38,16 @@ Contrail components are shared between the two clusters. Ansible will only provi
 
 Following are the knobs of interest:
 
-* **[contrail-repo]**
-
-List of hosts where contrail apt or yum repo container will be started.
-This repo will be used by other nodes on installing any packages in the node.
-Setting up contrail-cni need this repo enabled
-NOTE: This repo is required only nested contrail-kubernetes cluster provisioning.
-
-* **[contrail-controllers]**
-
-  List of hosts where contrail-controller/contrail-kuber-manager container/processes are to be provisioned.
+```
+Cluster-Mode: Both   --> Applicable to Stand-alone and Nested clusters.
+              Stand-alone --> Applicable only to a Stand-alone cluster.
+              Nested --> Applicable only to Nested cluster.
+```
+| Knob | Cluster-Mode | Description |
+| --- | --- | --- |
+| contrail-repo | <sub>Nested</sub> | <sub> List of hosts where contrail apt or yum repo container will be started.This repo will be used by other nodes on installing any packages in the node. Setting up contrail-cni need this repo enabled</sub> |
+| contrail-controllers | <sub>Stand-alone</sub> | <sub>List of hosts where contrail-controller/contrail-kuber-manager container/processes are to be provisioned.</sub> |
+| contrail-analyticsdb| <sub>Stand-alone</sub> | <sub>List of hosts where contrail-analyticsdb container/process is to be provisioned.</sub> |
 
 * **[contrail-analyticsdb]**
 
