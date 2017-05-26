@@ -118,9 +118,10 @@ NOTE: This repo is required only nested contrail-kubernetes cluster provisioning
 
 In addition to other config and knobs in this file, the following are of interest for Contrail-kubernetes provisioning:
 
+```
 Cluster-Mode: Both   --> Applicable to Bare-metal and Nested cluster.
               Nested --> Applicable only to Nested cluster.
-
+```
 | Knob | Value | Default | Cluster-Mode | Description |
 | --- | --- | --- | --- | --- |
 | cloud_orchestrator | <sub>Kubernetes</sub> | <sub>None</sub> | <sub>Both</sub> | <sub>Specifies orchestrator type.</sub> |
