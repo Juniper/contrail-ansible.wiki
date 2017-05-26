@@ -118,6 +118,9 @@ NOTE: This repo is required only nested contrail-kubernetes cluster provisioning
 
 In addition to other config and knobs in this file, the following are of interest for Contrail-kubernetes provisioning:
 
+Cluster-Mode: Both   --> Applicable to Bare-metal and Nested cluster.
+              Nested --> Applicable only to Nested cluster.
+
 | Knob | Value | Default | Cluster-Mode | Description |
 | --- | --- | --- | --- | --- |
 | cloud_orchestrator | <sub>Kubernetes</sub> | <sub>None</sub> | <sub>Both</sub> | <sub>Specifies orchestrator type.</sub> |
@@ -132,7 +135,7 @@ In addition to other config and knobs in this file, the following are of interes
 | kubernetes_cluster_project | <sub>{domain: <>, project: <>}</sub>|<sub>{domain: default-domain, project: default}</sub>| <sub>Both</sub> | <sub>Fq-name of Contrail project within with this kubernetes cluster should be provisioned.</sub>|
 | kubernetes_pod_subnet | <sub>< CIDR ></sub> | <sub> 10.32.0.0/12 </sub> | <sub>Both</sub> | <sub>Pod subnet to be used by kubernetes cluster.</sub>|
 | kubernetes_service_subnet | <sub>< CIDR ></sub> | <sub> 10.96.0.0/12 </sub> | <sub>Both</sub> | <sub>Service subnet to be used by kubernetes cluster.</sub>|
-| kubernetes_api_server | <sub><IP></sub> | <sub> Contrail Control Node IP </sub> | <sub>Both</sub> | <sub>Node where kubernetes-api server is running.</sub>|
+| kubernetes_api_server | <sub>< IP ></sub> | <sub> Contrail Control Node IP </sub> | <sub>Both</sub> | <sub>Node where kubernetes-api server is running.</sub>|
 
 ### __Example inventory/my-inventory/group_vars/all.yml__
 
