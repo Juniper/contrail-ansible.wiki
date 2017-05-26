@@ -46,33 +46,13 @@ Cluster-Mode: Both   --> Applicable to Stand-alone and Nested clusters.
 | Knob | Cluster-Mode | Description |
 | --- | --- | --- |
 | contrail-repo | <sub>Nested</sub> | <sub> List of hosts where contrail apt or yum repo container will be started.This repo will be used by other nodes on installing any packages in the node. Setting up contrail-cni need this repo enabled</sub> |
-| contrail-controllers | <sub>Stand-alone</sub> | <sub>List of hosts where contrail-controller/contrail-kuber-manager container/processes are to be provisioned.</sub> |
+| contrail-controllers | <sub>Stand-alone</sub> | <sub>List of hosts where contrail-controller container/processes are to be provisioned.</sub> |
 | contrail-analyticsdb| <sub>Stand-alone</sub> | <sub>List of hosts where contrail-analyticsdb container/process is to be provisioned.</sub> |
-
-* **[contrail-analyticsdb]**
-
-  List of hosts where contrail-analyticsdb container/process is to be provisioned.
-  NOTE: This is useful only in stand-alone Contrail-Kubernetes cluster.
-
-* **[contrail-analytics]**
-
-  List of hosts where contrail-analytics container/process is to be provisioned.
-  NOTE: This is useful only in stand-alone Contrail-Kubernetes cluster.
-
-* **[contrail-compute]**
-
-  List of hosts which are to be provisioned as kubernetes compute/minion nodes.
-  Contrail vrouter/vrouter-agent/CNI will be provisioned on these nodes.
-
-* **[kubernetes-contrail-controllers]**
-
-  List of nodes with pre-existing contrail-controller container/processes to which contrail-kibe-manager should connect to.
-  NOTE: This is only required in nested contrail-kubernetes cluster provisioning.
-
-* **[kubernetes-contrail-analytics]**
-
-  List of nodes with pre-existing contrail-analytics container/processes to which contrail-kibe-manager should connect to.
-  NOTE: This is only required in nested contrail-kubernetes cluster provisioning.
+| contrail-analytics| <sub>Stand-alone</sub> | <sub>List of hosts where contrail-analytics container/process is to be provisioned.</sub> |
+| contrail-kubernetes| <sub>Both</sub> | <sub>Node where contrail-kube-manager container/process is to be run.</sub> |
+| contrail-compute| <sub>Both</sub> | <sub>List of hosts which are to be provisioned as kubernetes compute/minion nodes. Contrail vrouter/vrouter-agent/CNI will be provisioned on these nodes.</sub> |
+| kubernetes-contrail-controllers| <sub>Nested</sub> | <sub>List of nodes with pre-existing contrail-controller container/processes to which contrail-kube-manager should connect to.</sub> |
+| kubernetes-contrail-analytics| <sub>Nested</sub> | <sub>List of nodes with pre-existing contrail-analytics container/processes to which contrail-kube-manager should connect to.</sub> |
 
 ### __Example inventory/my-inventory/hosts__
 
