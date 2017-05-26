@@ -118,7 +118,7 @@ NOTE: This repo is required only nested contrail-kubernetes cluster provisioning
 
 In addition to other config and knobs in this file, the following are of interest for Contrail-kubernetes provisioning:
 
-| Knob | Value | Default | Contail-Kubernetes-Mode | Description |
+| Knob | Value | Default | Cluster-Mode | Description |
 | --- | --- | --- | --- | --- |
 | cloud_orchestrator | Kubernetes | None | Both | Specifies orchestrator type. |
 | contrail_compute_mode | container/bare_metal | bare_metal | Both | Specifies if the contrail components should be run as containers or as processes on a bare metal server |
