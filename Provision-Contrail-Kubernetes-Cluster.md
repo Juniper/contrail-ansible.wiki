@@ -99,8 +99,9 @@ Cluster-Mode: Both   --> Applicable to Stand-alone and Nested clusters.
 In addition to other config and knobs in this file, the following are of interest for Contrail-kubernetes provisioning:
 
 ```
-Cluster-Mode: Both   --> Applicable to Bare-metal and Nested cluster.
-              Nested --> Applicable only to Nested cluster.
+Cluster-Mode: Both        --> Applicable to Bare-metal and Nested cluster.
+              Stand-alone --> Applicable only to a Stand-alone cluster.
+              Nested      --> Applicable only to Nested cluster.
 ```
 | Knob | Value | Default | Cluster-Mode | Description |
 | --- | --- | --- | --- | --- |
