@@ -124,26 +124,9 @@ In addition to other config and knobs in this file, the following are of interes
 | contrail_compute_mode | <sub>container/bare_metal</sub> | <sub>bare_metal</sub> | <sub>Both</sub> | <sub>Specifies if the contrail components should be run as containers or as processes on a bare metal server </sub>|
 | keystone_config | <sub>{ip: < ip >, admin_password: < passwd >, admin_user: < username >, admin_tenant: < tenant-name >}</sub> | <sub>None</sub> | <sub>Nested</sub> |  <sub>Keystone authentication info.</sub> |
 | nested_cluster_private_network | <sub>"< cluster-private-CIDR >"</sub> | <sub>None</sub> | <sub>Nested</sub> | <sub>The IP subnet reserved for use by kubernetes for internal cluster management and housekeeping. The user of ansible is responsible to make sure this CIDR does not collide with existing CIDR's in the virtual-network.</sub>|
+| kubernetes_cluster_name | < cluster-name > | <sub>k8s-default</sub> | <sub>Both</sub> | <sub>Name of the kubernetes cluster being provisioned.</sub>|
+| nested_cluster_network | <sub>{domain: < name >, project: < name >, name: < name >}</sub> | <sub>None</sub> | <sub>Nested</sub> | <sub>Virtual Network in which the Kubernetes cluster should be provisioned. This network SHOULD be the network to which the virtual machines's, that hosts the kubernetes cluster, belong to.</sub>|
 
-* **cloud_orchestrator: kubernetes**
-
-  Specifies orchestrator type. This should be kubernetes.
-
-* **contrail_compute_mode: "< container/bare_metal >"**
-   
-  Specifies if the contrail components should be run as containers or as processes on a bare metal server.
-   
-* **keystone_config: {ip: < ip >, admin_password: < passwd >, admin_user: < username >, admin_tenant: < tenant-name >}**
-  
-  Keystone authentication info.
-
-  NOTE: This is only required in nested contrail-kubernetes cluster provisioning.
-
-* **nested_cluster_private_network: "< cluster-private-CIDR >"**
-
-  The IP subnet reserved for use by kubernetes for internal cluster management and housekeeping.
-  The user of ansible is responsible to make sure this CIDR does not collide with existing CIDR's in the virtual-network.
-  NOTE: This is only required in nested contrail-kubernetes cluster provisioning.
 
 * **kubernetes_cluster_name:< cluster-name >**
 
