@@ -130,25 +130,9 @@ In addition to other config and knobs in this file, the following are of interes
 | nested_mode | <sub>true</sub> | <sub>None</sub> | <sub>Nested</sub> | <sub> Knob to enable nested provisioning of a kubernetes cluster. </sub>|
 | kubernetes_public_fip_pool | <sub>{domain: <>, project: <>, network: <>, name: <>}</sub> | <sub>None</sub> | <sub>Both</sub> | <sub>Kubernetes FloatingIpPool to be used for service/ingress.</sub>|
 | kubernetes_cluster_project | <sub>{domain: <>, project: <>}</sub>|<sub>{domain: default-domain, project: default}</sub>| <sub>Both</sub> | <sub>Fq-name of Contrail project within with this kubernetes cluster should be provisioned.</sub>|
-
-
-
-
-
-
-* **kubernetes_pod_subnet: "< CIDR >"**
-
-  Pod subnet to be used by kubernetes cluster. If not specified, a default value of 10.32.0.0/12 is inferred.
-
-* **kubernetes_service_subnet: " < CIDR > "**
-
-  Service subnet to be used by kubernetes cluster. If not specified, a default value of 10.96.0.0/12 is inferred.
-
-  NOTE: If configuring a custom service subnet, please ensure kubelet config is also updated with this service subnet info.
-
-* **kubernetes_api_server: < IP >**
-
-  Node where kubernetes-api server is running.
+| kubernetes_pod_subnet | <sub>< CIDR ></sub> | <sub> 10.32.0.0/12 </sub> | <sub>Both</sub> | <sub>Pod subnet to be used by kubernetes cluster.</sub>|
+| kubernetes_service_subnet | <sub>< CIDR ></sub> | <sub> 10.96.0.0/12 </sub> | <sub>Both</sub> | <sub>Service subnet to be used by kubernetes cluster.</sub>|
+| kubernetes_api_server | <sub><IP></sub> | <sub> Contrail Control Node IP </sub> | <sub>Both</sub> | <sub>Node where kubernetes-api server is running.</sub>|
 
 ### __Example inventory/my-inventory/group_vars/all.yml__
 
