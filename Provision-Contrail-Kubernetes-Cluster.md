@@ -128,6 +128,8 @@ In addition to other config and knobs in this file, the following are of interes
 | nested_cluster_network | <sub>{domain: < name >, project: < name >, name: < name >}</sub> | <sub>None</sub> | <sub>Nested</sub> | <sub>Virtual Network in which the Kubernetes cluster should be provisioned. This network SHOULD be the network to which the virtual machines's, that hosts the kubernetes cluster, belong to.</sub>|
 | kubernetes_access_token | <sub>< token ></sub> | <sub> None </sub> | <sub> Both </sub> | <sub> RBAC token to connect to Kuberenetes API server. </sub>|
 | nested_mode | <sub>true</sub> | <sub>None</sub> | <sub>Nested</sub> | <sub> Knob to enable nested provisioning of a kubernetes cluster. </sub>|
+| kubernetes_public_fip_pool | <sub>{domain: <>, project: <>, network: <>, name: <>}</sub> | <sub>None</sub> | <sub>Both</sub> | <sub>Kubernetes FloatingIpPool to be used for service/ingress.</sub>|
+
 
 
 
