@@ -53,7 +53,9 @@ Please ensure that the following prerequisites are met, for a successful provisi
     variable in the all.yml in contrail-ansible.
     
 
-    a. Create a service account and bind it to "cluster-admin" cluster role.
+    a. Create a service account and bind it to "cluster-admin" cluster role using the command:
+       kubectl create clusterrolebinding <role-binding-name> --clusterrole=cluster-admin --serviceaccount=<service-account-name>
+
        Optionally you could provide the cluster-admin role to an existing
        service account with the command.
 ```
