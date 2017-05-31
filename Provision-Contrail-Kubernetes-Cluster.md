@@ -16,10 +16,7 @@ There are two modes in which Contrail-Kubernetes solution can be provisioned:
 *  **Nested Contrail-Kubernetes cluster**
   In this mode, Contrail provides networking for a Kubernetes cluster that is provisioned on an Contail-Openstack cluster.
 Contrail components are shared between the two clusters. Ansible will only provision Contrail components that directly interface with Kubernetes api server. All other Contrail components are shared between Openstack and Kubernetes clusters.
-
-# __Provision a Contrail - Kubernetes cluster__
-```
-PREREQUISITES
+# __Prerequisites__
 
 Please ensure that the following prerequisites are met, for a successful provisioning of Contrail-Kubernetes cluster.
 
@@ -46,17 +43,22 @@ Please ensure that the following prerequisites are met, for a successful provisi
        systemctl daemon-reload; systemctl restart kubelet.service       
 
 *   Get a service account token that has cluster-admin cluster role.
+    This token needs be configured in contrail-ansible during provisioning
+    of the Contrail-Kubernetes cluster. Please refer to "kubernetes_access_token"
+    variable in the all.yml in contrail-ansible.
     
 
     a. Create a service account and bind it to "cluster-admin" cluster role.
        Optionally you could provide the cluster-admin role to an existing
        service account with the command.
+
        Example:
           Give an cluster-admin role to Service-account "default":
 
           kubectl create clusterrolebinding contrail-kube-manager --clusterrole=cluster-admin --serviceaccount=default:default
     b. Get the secret associated with the service account using the command:
        kubectl describe sa <service-account-name>
+
        Example:
        > kubectl describe sa default
          Name:		default
@@ -69,6 +71,7 @@ Please ensure that the following prerequisites are met, for a successful provisi
       
     c. Get the token associated with the secret, using the command:
         kubectl describe secret <name>
+
         Example:
         > kubectl describe secret default-token-r353k
         Name:		default-token-r353k
@@ -82,7 +85,10 @@ Please ensure that the following prerequisites are met, for a successful provisi
         ca.crt:		1025 bytes
         namespace:	7 bytes
         token:		          eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubmFtZSI6ImRlZmF1bHQtdG9rZW4tcjM1M2siLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC5uYW1lIjoiZGVmYXVsdCIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6IjRmYmNjNWNmLTNmZWQtMTFlNy1hY2Y0LTAyNzFjOTNmNjNkNiIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDpkZWZhdWx0OmRlZmF1bHQifQ.n_yp4ScFYNT7yvITtDYiHqGOSa3mm5xXxQWzojb_or-v7XrxpcMTU1zOIbLEOPBhOMc_iEOXO7TbVJCuCu8NwupUDeYtcCLimz8cjS0t3vKDGTcwU-G7_o7LWISqgdRPd_XFrFW0vXICVxUQJ2YsdDFat5N1bKxvs-u9eVFa1iwU-4vT5TPJXtpbeMggRdt3KRrkSJ9bC-sYRQt7y3x_9hbz4_SlpeS5PZHO9rqJ7ZPFmS7xK2xsO7TChPp5W2KocLo9QX5YgtfcuF9c58TsMhAmjcM-v5WcL5VbRWzoc3QNz2AnB_tpzmKX9MmacR3RclXZLZ1Mt6IpbfBuNb3yZg         
-```
+
+
+# __Provision a Contrail - Kubernetes cluster__
+
   The following ansible play will install Contrail-Kubernetes cluster.
   
   **ansible-playbook -i inventory/my-inventory site.yml**
