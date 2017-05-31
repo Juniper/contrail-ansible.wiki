@@ -54,7 +54,7 @@ Please ensure that the following prerequisites are met, for a successful provisi
     
 
     a. Create a service account and bind it to "cluster-admin" cluster role using the command:
-       kubectl create clusterrolebinding <role-binding-name> --clusterrole=cluster-admin --serviceaccount=<service-account-name>
+       kubectl create clusterrolebinding < role-binding-name > --clusterrole=cluster-admin --serviceaccount=< service-account-name >
 
        Optionally you could provide the cluster-admin role to an existing
        service account with the command.
@@ -66,7 +66,7 @@ Please ensure that the following prerequisites are met, for a successful provisi
 ```
 
      b. Get the secret associated with the service account using the command:
-       kubectl describe sa <service-account-name>
+       kubectl describe sa < service-account-name >
 ```
        Example:
        > kubectl describe sa default
@@ -80,7 +80,7 @@ Please ensure that the following prerequisites are met, for a successful provisi
 ```      
     c. Get the token associated with the secret, using the command:
 
-        kubectl describe secret <name>
+        kubectl describe secret < name >
 ```
         Example:
         > kubectl describe secret default-token-r353k
