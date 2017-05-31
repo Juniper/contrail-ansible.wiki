@@ -20,18 +20,18 @@ Contrail components are shared between the two clusters. Ansible will only provi
 
 Please ensure that the following prerequisites are met, for a successful provisioning of Contrail-Kubernetes cluster.
 
-*   Installed and running Kubernetes cluster.
+1.   Installed and running Kubernetes cluster.
 
     A kubernetes cluster should be installed and available. 
     User is free to follow any installation method of their choice. 
 
-*   Kubernetes cluster should have atleast one worker Node.
+2.   Kubernetes cluster should have atleast one worker Node.
 
     The Kubernetes cluster should consist of a Kubernetes master node and
     atleast one Kubernetes worker node. We do not support a tainted Kubernetes
     master i.e a mode where worker pods can be scheduled on kubernetes master node.
  
-*   Kubelet running on the Kubernetes master should NOT be configured with
+3.   Kubelet running on the Kubernetes master should NOT be configured with
     network plugin.
     
     Ensure that Kubelet running on the kubernetes master node is not run with
@@ -46,14 +46,14 @@ Please ensure that the following prerequisites are met, for a successful provisi
 
        systemctl daemon-reload; systemctl restart kubelet.service       
 
-*   Get a service account token that has cluster-admin cluster role.
+4.   Get a service account token that has cluster-admin cluster role.
 
     This token needs be configured in contrail-ansible during provisioning
     of the Contrail-Kubernetes cluster. Please refer to "kubernetes_access_token"
     variable in the all.yml in contrail-ansible.
     
 
-    a. Create a service account and bind it to "cluster-admin" cluster role using the command:
+    4.a Create a service account and bind it to "cluster-admin" cluster role using the command:
        kubectl create clusterrolebinding < role-binding-name > --clusterrole=cluster-admin --serviceaccount=< service-account-name >
 
        Optionally you could provide the cluster-admin role to an existing
@@ -65,7 +65,7 @@ Please ensure that the following prerequisites are met, for a successful provisi
           kubectl create clusterrolebinding contrail-kube-manager --clusterrole=cluster-admin --serviceaccount=default:default
 ```
 
-     b. Get the secret associated with the service account using the command:
+     4.b Get the secret associated with the service account using the command:
        kubectl describe sa < service-account-name >
 ```
        Example:
@@ -78,7 +78,7 @@ Please ensure that the following prerequisites are met, for a successful provisi
          Image pull secrets:	<none>
          Mountable secrets: 	default-token-r353k
 ```      
-    c. Get the token associated with the secret, using the command:
+    4.c Get the token associated with the secret, using the command:
 
         kubectl describe secret < name >
 ```
