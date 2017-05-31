@@ -19,18 +19,69 @@ Contrail components are shared between the two clusters. Ansible will only provi
 
 # __Provision a Contrail - Kubernetes cluster__
 ```
-Prerequisites
+PREREQUISITES
 
 Please ensure that the following prerequisites are met, for a successful provisioning of Contrail-Kubernetes cluster.
 
-*   **Installed and running Kubernetes cluster.**
+*   Installed and running Kubernetes cluster.
 
     A kubernetes cluster should be installed and available. 
     User is free to follow any installation method of their choice. 
 
 *   Kubernetes cluster should have atleast one worker Node.
-*   Kubelet running on the Kubernetes master should NOT be configured with network plugin.
-*   A service account token that has cluster-admin cluster role.
+
+    The Kubernetes cluster should consist of a Kubernetes master node and
+    atleast one Kubernetes worker node. We do not support a tainted Kubernetes
+    master i.e a mode where worker pods can be scheduled on kubernetes master node.
+ 
+*   Kubelet running on the Kubernetes master should NOT be configured with
+    network plugin.
+    
+    Ensure that Kubelet running on the kubernetes master node is not run with
+    network plugin options. If kubelet is running with network plugin option,
+    then:
+    a. disable/comment out the KUBELET_NETWORK_ARGS option in the configuration file:
+       /etc/systemd/system/kubelet.service.d/10-kubeadm.conf
+    b. Restart kubelet service:
+       systemctl daemon-reload; systemctl restart kubelet.service       
+
+*   Get a service account token that has cluster-admin cluster role.
+    
+
+    a. Create a service account and bind it to "cluster-admin" cluster role.
+       Optionally you could provide the cluster-admin role to an existing
+       service account with the command.
+       Example:
+          Give an cluster-admin role to Service-account "default":
+
+          kubectl create clusterrolebinding contrail-kube-manager --clusterrole=cluster-admin --serviceaccount=default:default
+    b. Get the secret associated with the service account using the command:
+       kubectl describe sa <service-account-name>
+       Example:
+       > kubectl describe sa default
+         Name:		default
+         Namespace:	default
+         Labels:	<none>
+         Annotations:	<none>
+         Tokens:            	default-token-r353k  <-----
+         Image pull secrets:	<none>
+         Mountable secrets: 	default-token-r353k
+      
+    c. Get the token associated with the secret, using the command:
+        kubectl describe secret <name>
+        Example:
+        > kubectl describe secret default-token-r353k
+        Name:		default-token-r353k
+        Namespace:	default
+        Labels:		<none>
+        Annotations:	kubernetes.io/service-account.name=default
+         		kubernetes.io/service-account.uid=4fbcc5cf-3fed-11e7-acf4-0271c93f63d6
+        Type:	kubernetes.io/service-account-token
+        Data
+        ====
+        ca.crt:		1025 bytes
+        namespace:	7 bytes
+        token:		          eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubmFtZSI6ImRlZmF1bHQtdG9rZW4tcjM1M2siLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC5uYW1lIjoiZGVmYXVsdCIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6IjRmYmNjNWNmLTNmZWQtMTFlNy1hY2Y0LTAyNzFjOTNmNjNkNiIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDpkZWZhdWx0OmRlZmF1bHQifQ.n_yp4ScFYNT7yvITtDYiHqGOSa3mm5xXxQWzojb_or-v7XrxpcMTU1zOIbLEOPBhOMc_iEOXO7TbVJCuCu8NwupUDeYtcCLimz8cjS0t3vKDGTcwU-G7_o7LWISqgdRPd_XFrFW0vXICVxUQJ2YsdDFat5N1bKxvs-u9eVFa1iwU-4vT5TPJXtpbeMggRdt3KRrkSJ9bC-sYRQt7y3x_9hbz4_SlpeS5PZHO9rqJ7ZPFmS7xK2xsO7TChPp5W2KocLo9QX5YgtfcuF9c58TsMhAmjcM-v5WcL5VbRWzoc3QNz2AnB_tpzmKX9MmacR3RclXZLZ1Mt6IpbfBuNb3yZg         
 ```
   The following ansible play will install Contrail-Kubernetes cluster.
   
