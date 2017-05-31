@@ -63,8 +63,7 @@ Please ensure that the following prerequisites are met, for a successful provisi
           kubectl create clusterrolebinding contrail-kube-manager --clusterrole=cluster-admin --serviceaccount=default:default
 ```
 
-    b. Get the secret associated with the service account using the command:
-
+     b. Get the secret associated with the service account using the command:
        kubectl describe sa <service-account-name>
 ```
        Example:
