@@ -19,7 +19,7 @@ Contrail components are shared between the two clusters. Ansible will only provi
 
 # __Provision a Contrail - Kubernetes cluster__
 ```
-## Prerequisites
+**Prerequisites**
 *   Installed and running Kubernetes cluster.
 *   Kubernetes cluster should have atleast one worker Node.
 *   Kubelet running on the Kubernetes master should NOT be configured with network plugin.
