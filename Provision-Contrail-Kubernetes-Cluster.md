@@ -300,9 +300,18 @@ kubernetes_api_server: 10.84.27.16
 
 # __FAQ's__
 
-* 
-**Can Contrail connect to Kubernetes master running on another node ? **
-OR
-**Should Contrail components run in the same node as the Kubernetes master ?**
+* **Can Contrail Kubernetes manager connect to Kubernetes master running on another node ?**
 
+  **Should Contrail kubernetes manager run in the same node as the Kubernetes master ?**
+
+  NO. Contrail Kubernetes manager can connect to Kubernertes master running on any node, locally or remote.
+  IP address of the Kubernetes master node should be configured in inventory/myinvetory/groups/all.yml file using the variable/knob: **kubernetes_api_server**.
+  If this knob is not configured, then by default, Kubernetes master is assumed to run in the same node as Contrail Kubernetes manager.
+  ```
+  Example
+  File: inventory/myinvetory/groups/all.yml
+  
+  kubernetes_api_server: 192.168.0.22
+  ```
+  
 
