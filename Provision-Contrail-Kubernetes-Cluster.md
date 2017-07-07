@@ -299,3 +299,9 @@ kubernetes_api_server: 10.84.27.16
 ```
 
 # __FAQ's__
+
+#Can Contrail connect to Kubernetes master running on another node ? 
+OR
+Should Contrail components run in the same node as the Kubernetes master ?
+
+
