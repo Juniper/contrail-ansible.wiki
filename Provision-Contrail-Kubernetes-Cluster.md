@@ -376,21 +376,20 @@ The following are the Link Local Services are required:
 #### Contrail Config API server
 
 NOTE: If there are more that one Config nodes, each config node will need an independent Link Local Service.
-````
+```
     Service IP Address: < Service IP for the node where Contrail API server is running >
     Service Port: 8082
     Fabric IP: < IP where Contrail API server is running >
     Fabric Port: 8082
-````
-
+```
 #### Contrail Message Queue
 NOTE: If there are more that one nodes running message queue, each node will need an independent Link Local Service.
-````
+```
     Service IP Address: < Service IP for the node where message queue is running >
     Service Port: 5672
     Fabric IP: < IP where message queue is running >
     Fabric Port: 5672
-````
+```
 #### Contrail Config/VNC Database
 NOTE: If there are more that one nodes running VNC DB, each node will need an independent Link Local Service.
 ````
@@ -401,7 +400,7 @@ NOTE: If there are more that one nodes running VNC DB, each node will need an in
 ```
 #### Contrail Analytics
 NOTE: If there are more that one nodes running Contrail Analystics, each node will need an independent Link Local Service.
-````
+```
     Service IP Address: < Service IP for the node where contrail analytics is running >
     Service Port: 8086
     Fabric IP: < IP where contrail analytics is running >
