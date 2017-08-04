@@ -327,7 +327,7 @@ Start required number of Virtual Machines running Centos 7.x/Ubuntu 16.04.2 OS. 
 Install Kubernetes cluster on the virtual machines. 
 NOTE: Remember to disable CNI on the Kubernetes master node.
 
-At the end of installation, you will have a setup where the kubernetes master is in Ready state and all kubernetes compute nodes are in Not Ready state.
+At the end of installation, you will have a setup where the kubernetes master is in Ready state and all kubernetes compute nodes are in NotReady state.
 
 ```
 [root@k8s-5-c-1 ~]# kubectl get nodes
@@ -335,3 +335,16 @@ NAME        STATUS     AGE       VERSION
 k8s-5-c-1   Ready      1m        v1.7.3
 k8s-5-c-2   NotReady   1s        v1.7.3
 ```
+
+### Step 3
+Load and tag contrail-kube-manager-ubuntu.xxxx.tar.gz image onto the docker repo on the master kubernetes node.
+#### Step 3.1 Load contrail-kube-manager image using command:  docker load -i <image-file-name>
+```
+ docker load -i contrail-kube-manager-ubuntu14.04-4.0.0.0-20.tar.gz 
+```
+#### Step 3.2 Tag contrail-kube-manager image using command:  docker tag <image-id> <tag-name>
+```
+docker tag 0d6e917c6634 10.84.5.71:5000/contrail-kube-manager-ubuntu14.04:4.0.0.0-20
+```
+
+
