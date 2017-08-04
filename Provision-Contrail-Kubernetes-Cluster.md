@@ -318,4 +318,20 @@ kubernetes_api_server: 10.84.27.16
 
 ## __Nested Mode__
 
-# Step 1
+### Step 1
+
+Start required number of Virtual Machines running Centos 7.x/Ubuntu 16.04.2 OS. These virtual machines are the nodes of your kubernetes cluster.
+
+### Step 2
+
+Install Kubernetes cluster on the virtual machines. 
+NOTE: Remember to disable CNI on the Kubernetes master node.
+
+At the end of installation, you will have a setup where the kubernetes master is in Ready state and all kubernetes compute nodes are in Not Ready state.
+
+```
+[root@k8s-5-c-1 ~]# kubectl get nodes
+NAME        STATUS     AGE       VERSION
+k8s-5-c-1   Ready      1m        v1.7.3
+k8s-5-c-2   NotReady   1s        v1.7.3
+```
