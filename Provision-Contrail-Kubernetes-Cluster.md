@@ -345,6 +345,20 @@ Load and tag contrail-kube-manager-ubuntu.xxxx.tar.gz image onto the docker repo
 #### Step 3.2 Tag contrail-kube-manager image using command:  docker tag <image-id> <tag-name>
 ```
 docker tag 0d6e917c6634 10.84.5.71:5000/contrail-kube-manager-ubuntu14.04:4.0.0.0-20
+
+0d6e917c6634 <-- Docker image id
+10.84.5.71:5000/contrail-kube-manager-ubuntu14.04:4.0.0.0-20 <-- Preferred tag for the docker image.
 ```
+### Step 4
+Load and tag contrail-kubernetes-agent-xxxx.tar.gz image onto the docker repo on ALL kubernetes compute nodes.
+#### Step 3.1 Load contrail-kubernetes-agent image using command:  docker load -i <image-file-name>
+```
+ docker load -i contrail-kubernetes-agent-ubuntu14.04-4.0.0.0-20.tar.gz 
+```
+#### Step 3.2 Tag contrail-kube-manager image using command:  docker tag <image-id> <tag-name>
+```
+docker tag 3c2cdfe92c60 10.84.5.71:5000/contrail-kubernetes-agent-ubuntu14.04:4.0.0.0-20
 
-
+3c2cdfe92c60 <-- Docker image id
+10.84.5.71:5000/contrail-kubernetes-agent-ubuntu14.04:4.0.0.0-20 <-- Preferred tag for the docker image.
+```
