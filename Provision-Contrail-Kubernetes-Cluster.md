@@ -367,6 +367,8 @@ Configure Link-local services for Contrail Services.
 
 A nested kubernetes cluster is managed by the same contrail control processes that manage the underlying openstack cluster. Towards this goal, the nested kubernetes cluster needs ip reachability to the contrail control processes. Since the kubernetes cluster is actually an overlay on the openstack cluster, we use Link Local Service feature of Contrail to provide ip reachability to/from the overly kubernetes cluster and openstack cluster.
 
+To configure a Link Local Service, we need a Service IP and Fabric IP. Fabric IP is the node IP on which the control processes are running on. Service IP is the IP that the data plane uses to identify 
+
 NOTE: The user is responsible to configure these Link Local Services via Contrail GUI.
 
 The following are the Link Local Services are required:
