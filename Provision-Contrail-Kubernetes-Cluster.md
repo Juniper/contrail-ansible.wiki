@@ -382,18 +382,19 @@ The following are the Link Local Services are required:
 | Keystone            | < Service IP for the running node > | 35357 | < Node IP of running node > | 35357 |
 | VRouter             | < Service IP for the running node > | 9091 | 127.0.0.1 | 9091 |
 
-Example:
-Lets assume the following hypothetical Openstack Cluster where:
+####Example:
 
+Lets assume the following hypothetical Openstack Cluster where:
+```
 Contrail Config : 192.168.1.100
 Contrail Analytics : 192.168.1.100, 192.168.1.101
 Contrail Msg Queue : 192.168.1.100
 Contrail VNC DB : 192.168.1.100, 192.168.1.101, 192.168.1.102
 Keystone: 192.168.1.200
 Vrouter: 192.168.1.300, 192.168.1.400, 192.168.1.500
-
+```
 This cluster is made of 7 node. We will allocate 7 unused IP's for these nodes:
-
+```
 192.168.1.100  --> 10.10.10.1
 192.168.1.101  --> 10.10.10.2
 192.168.1.102  --> 10.10.10.3
@@ -401,7 +402,7 @@ This cluster is made of 7 node. We will allocate 7 unused IP's for these nodes:
 192.168.1.300  --> 10.10.10.5
 192.168.1.400  --> 10.10.10.6
 192.168.1.500  --> 10.10.10.7
-
+```
 The following link-local services will be created:
 
 | LL Service Name | Service IP  | Service Port | Fabric IP | Fabric Port |
