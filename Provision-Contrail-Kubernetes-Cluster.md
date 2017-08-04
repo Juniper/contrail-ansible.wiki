@@ -362,3 +362,5 @@ docker tag 3c2cdfe92c60 10.84.5.71:5000/contrail-kubernetes-agent-ubuntu14.04:4.
 3c2cdfe92c60 <-- Docker image id
 10.84.5.71:5000/contrail-kubernetes-agent-ubuntu14.04:4.0.0.0-20 <-- Preferred tag for the docker image.
 ```
+### Step 5
+Configure Link-local services for Contrail Services.
