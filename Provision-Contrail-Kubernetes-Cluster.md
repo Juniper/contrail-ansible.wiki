@@ -367,7 +367,7 @@ Configure Link-local services for Contrail Services.
 
 A nested kubernetes cluster is managed by the same contrail control processes that manage the underlying openstack cluster. Towards this goal, the nested kubernetes cluster needs ip reachability to the contrail control processes. Since the kubernetes cluster is actually an overlay on the openstack cluster, we use Link Local Service feature of Contrail to provide ip reachability to/from the overly kubernetes cluster and openstack cluster.
 
-To configure a Link Local Service, we need a Service IP and Fabric IP. Fabric IP is the node IP on which the contrail processes are running on. Service IP(along with port number) is used by data plane to identify the fabric ip/node. Service IP is required to be a unique and unused IP in the entire openstack cluster. For each node of the openstack cluster, one service IP should be identified.
+To configure a Link Local Service, we need a Service IP and Fabric IP. Fabric IP is the node IP on which the contrail processes are running on. Service IP(along with port number) is used by data plane to identify the fabric ip/node. Service IP is required to be a unique and unused IP in the entire openstack cluster. **For each node of the openstack cluster, one service IP should be identified.**
 
 NOTE: The user is responsible to configure these Link Local Services via Contrail GUI.
 
@@ -376,16 +376,11 @@ The following are the Link Local Services are required:
 | Contrail Process | Service IP  | One LL service per node | Service Port | Fabric IP | Fabric Port |
 | --- | --- | --- | --- | --- | --- |
 | Contrail API server | < Service IP for the running node > | Yes | 8082 | < Node IP of running node > | 8082 |
+| Contrail Analytics  | < Service IP for the running node > | Yes | 8086 | < Node IP of running node > | 8086 |
 | Contrail Msg Queue  | < Service IP for the running node > | Yes | 5672 | < Node IP of running node > | 5672 |
-
-| contrail-controllers | <sub>Bare-metal</sub> | <sub>List of hosts where contrail-controller container/processes are to be provisioned.</sub> |
-| contrail-analyticsdb| <sub>Bare-metal</sub> | <sub>List of hosts where contrail-analyticsdb container/process is to be provisioned.</sub> |
-| contrail-analytics| <sub>Bare-metal</sub> | <sub>List of hosts where contrail-analytics container/process is to be provisioned.</sub> |
-| contrail-kubernetes| <sub>Both</sub> | <sub>Node where contrail-kube-manager container/process is to be run.</sub> |
-| contrail-compute| <sub>Both</sub> | <sub>List of hosts which are to be provisioned as kubernetes compute/minion nodes. Contrail vrouter/vrouter-agent/CNI will be provisioned on these nodes.</sub> |
-| kubernetes-contrail-controllers| <sub>Nested</sub> | <sub>List of nodes with pre-existing contrail-controller container/processes to which contrail-kube-manager should connect to.</sub> |
-| kubernetes-contrail-analytics| <sub>Nested</sub> | <sub>List of nodes with pre-existing contrail-analytics container/processes to which contrail-kube-manager should connect to.</sub> |
-
+| Contrail VNC Queue  | < Service IP for the running node > | Yes | 9161 | < Node IP of running node > | 9161 |
+| Keystone            | < Service IP for the running node > | Yes | 35357 | < Node IP of running node > | 35357 |
+| VRouter             | < Service IP for the running node > | No  | 9091 | 127.0.0.1 | 9091 |
 
 #### Contrail Config API server
 
