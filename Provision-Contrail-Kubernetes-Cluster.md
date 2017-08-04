@@ -364,3 +364,4 @@ docker tag 3c2cdfe92c60 10.84.5.71:5000/contrail-kubernetes-agent-ubuntu14.04:4.
 ```
 ### Step 5
 Configure Link-local services for Contrail Services.
+A nested kubernetes cluster requires reachability to contrail control processes.
