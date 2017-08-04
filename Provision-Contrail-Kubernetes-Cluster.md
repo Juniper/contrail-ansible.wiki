@@ -373,10 +373,11 @@ NOTE: The user is responsible to configure these Link Local Services via Contrai
 
 The following are the Link Local Services are required:
 
-| Contrail Process | Service IP | One Service IP per node | Service Port | Fabric IP | Fabric Port |
+| Contrail Process | Service IP  | One LL service per node | Service Port | Fabric IP | Fabric Port |
 | --- | --- | --- | --- | --- | --- |
+| Contrail API server | < Service IP for the running node > | Yes | 8082 | < Node IP of running node > | 8082 |
+| Contrail Msg Queue  | < Service IP for the running node > | Yes | 5672 | < Node IP of running node > | 5672 |
 
-| contrail-repo | <sub>Nested</sub> | <sub> List of hosts where contrail apt or yum repo container will be started.This repo will be used by other nodes on installing any packages in the node. Setting up contrail-cni need this repo enabled</sub> |
 | contrail-controllers | <sub>Bare-metal</sub> | <sub>List of hosts where contrail-controller container/processes are to be provisioned.</sub> |
 | contrail-analyticsdb| <sub>Bare-metal</sub> | <sub>List of hosts where contrail-analyticsdb container/process is to be provisioned.</sub> |
 | contrail-analytics| <sub>Bare-metal</sub> | <sub>List of hosts where contrail-analytics container/process is to be provisioned.</sub> |
@@ -474,7 +475,6 @@ kube-proxy-bbsc4                    1/1       Running   0          14m
 kube-proxy-n7pcs                    1/1       Running   0          13m
 kube-scheduler-k8s-5-c-1            1/1       Running   3          13m
 ```
-
 
 
 
