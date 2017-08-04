@@ -371,9 +371,11 @@ NOTE: The user is responsible to configure these Link Local Services via Contrai
 
 The following are the Link Local Services are required:
 
-#### Contrail API server
+#### Contrail Config API server
+
+NOTE: If there are more that one Config nodes, each config node will need an independent Link Local Service.
 ````
-    Service IP Address: < >
+    Service IP Address: < A unique IP for each each >
     Service Port: 8082
     Fabric IP: < IP where Contrail API server is running >
     Fabric Port: 8082
