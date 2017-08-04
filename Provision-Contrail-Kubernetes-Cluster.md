@@ -427,3 +427,41 @@ This single Link Local service is sufficient and hence only a single Service IP 
     Fabric IP: 127.0.0.1
     Fabric Port: 9091
 ```
+
+### Step 6
+Create the Contrail-Kubernetes cluster.
+
+Copy over the yaml file to the kubernetes master node and invoke "kubectl create" on it.
+There are two flavors of yaml files:
+```
+contrail-host-cantos-nested.yml  <--- If the Kubernetes cluster is running on Centos
+contrail-host-ubuntu-nested.yml  <--- If the Kubernetes cluster is running on Ubuntu
+```
+Modify the image name of contrail-kube-manager and contrail-kubernetes-agent containers in the yml file to the reflect the respective tags specified in Step 3 and Step 4.
+
+### Step 7
+Instantiate the Contrail-kubernetes cluster with the following command:
+```
+kubectl create -f < xxx.yaml >
+
+Example: kubectl create -f contrail-host-centos-nested.yml 
+```
+
+When contrail-kube-manager and contrail-kubernetes-agent pods transition to "Running" state, the cluster is ready.
+```
+[root@k8s-5-c-1 ~]# kubectl get pods -n kube-system
+NAME                                READY     STATUS    RESTARTS   AGE
+contrail-kube-manager-pghh9         1/1       Running   0          23s
+contrail-kubernetes-agent-c7zrv     1/1       Running   0          23s
+etcd-k8s-5-c-1                      1/1       Running   2          13m
+kube-apiserver-k8s-5-c-1            1/1       Running   0          13m
+kube-controller-manager-k8s-5-c-1   1/1       Running   3          13m
+kube-dns-2425271678-lkd9n           3/3       Running   0          14m
+kube-proxy-bbsc4                    1/1       Running   0          14m
+kube-proxy-n7pcs                    1/1       Running   0          13m
+kube-scheduler-k8s-5-c-1            1/1       Running   3          13m
+```
+
+
+
+
