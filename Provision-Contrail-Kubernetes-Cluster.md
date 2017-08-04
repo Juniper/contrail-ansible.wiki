@@ -383,11 +383,18 @@ NOTE: If there are more that one Config nodes, each config node will need an ind
     Fabric Port: 8082
 ````
 
+#### Contrail Message Queue
+NOTE: If there are more that one nodes running message queue, each node will need an independent Link Local Service.
+````
+    Service IP Address: < Service IP for the node where message queue is running >
+    Service Port: 5672
+    Fabric IP: < IP where message queue is running >
+    Fabric Port: 5672
+````
 #### Contrail Config/VNC Database
-NOTE: If there are more that one nodes running VNC database, each node will need an independent Link Local Service.
+NOTE: If there are more that one nodes running VNC DB, each node will need an independent Link Local Service.
 ````
-    Service IP Address: < Service IP for the node where VNC DB is running >
+    Service IP Address: < Service IP for the node where vnc db is running >
     Service Port: 9161
-    Fabric IP: < IP where VNC DB is running >
+    Fabric IP: < IP where vnc db is running >
     Fabric Port: 9161
-````
