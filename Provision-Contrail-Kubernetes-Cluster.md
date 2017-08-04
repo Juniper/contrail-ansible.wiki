@@ -364,4 +364,17 @@ docker tag 3c2cdfe92c60 10.84.5.71:5000/contrail-kubernetes-agent-ubuntu14.04:4.
 ```
 ### Step 5
 Configure Link-local services for Contrail Services.
-A nested kubernetes cluster requires reachability to contrail control processes.
+
+A nested kubernetes cluster is managed by the same contrail control processes that manage the underlying openstack cluster. Towards this goal, the nested kubernetes cluster needs ip reachability to the contrail control processes. Since the kubernetes cluster is actually an overlay on the openstack cluster, we use Link Local Service feature of Contrail to provide ip reachability to/from the overly kubernetes cluster and openstack cluster.
+
+NOTE: The user is responsible to configure these Link Local Services via Contrail GUI.
+
+The following are the Link Local Services are required:
+
+#### Contrail API server
+````
+    Service IP Address: < >
+    Service Port: 8082
+    Fabric IP: < IP where Contrail API server is running >
+    Fabric Port: 8082
+````
