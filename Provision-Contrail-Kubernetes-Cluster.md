@@ -398,3 +398,31 @@ NOTE: If there are more that one nodes running VNC DB, each node will need an in
     Service Port: 9161
     Fabric IP: < IP where vnc db is running >
     Fabric Port: 9161
+```
+#### Contrail Analytics
+NOTE: If there are more that one nodes running Contrail Analystics, each node will need an independent Link Local Service.
+````
+    Service IP Address: < Service IP for the node where contrail analytics is running >
+    Service Port: 8086
+    Fabric IP: < IP where contrail analytics is running >
+    Fabric Port: 8086
+```
+#### Openstack Keystone
+NOTE: If there are more that one nodes running Openstack-Keystone, each node will need an independent Link Local Service.
+```
+    Service IP Address: < Service IP for the node where keystone is running >
+    Service Port: 35357
+    Fabric IP: < IP where keystone is running >
+    Fabric Port: 35357
+```
+
+### Vrouter
+
+NOTE: ONLY ONE LINK LOCAL SERVICE IS REQUIRED FOR VROUTER ACCESS (regardless of the number of compute nodes)
+This single Link Local service is sufficient and hence only a single Service IP needs to be reserved for vrouter link local service across the entire openstack cluster.
+```
+    Service IP Address: < Service IP for vrouter >
+    Service Port: 9091
+    Fabric IP: 127.0.0.1
+    Fabric Port: 9091
+```
