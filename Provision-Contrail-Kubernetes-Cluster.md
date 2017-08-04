@@ -373,7 +373,7 @@ NOTE: The user is responsible to configure these Link Local Services via Contrai
 
 The following are the Link Local Services are required:
 
-| Contrail Process | Service IP  | One LL service per node | Service Port | Fabric IP | Fabric Port |
+| Contrail Process | Service IP  | One LL service per node where service is running | Service Port | Fabric IP | Fabric Port |
 | --- | --- | --- | --- | --- | --- |
 | Contrail API server | < Service IP for the running node > | Yes | 8082 | < Node IP of running node > | 8082 |
 | Contrail Analytics  | < Service IP for the running node > | Yes | 8086 | < Node IP of running node > | 8086 |
@@ -381,61 +381,6 @@ The following are the Link Local Services are required:
 | Contrail VNC Queue  | < Service IP for the running node > | Yes | 9161 | < Node IP of running node > | 9161 |
 | Keystone            | < Service IP for the running node > | Yes | 35357 | < Node IP of running node > | 35357 |
 | VRouter             | < Service IP for the running node > | No  | 9091 | 127.0.0.1 | 9091 |
-
-#### Contrail Config API server
-
-NOTE: If there are more that one Config nodes, each config node will need an independent Link Local Service.
-```
-    Service IP Address: < Service IP for the node where Contrail API server is running >
-    Service Port: 8082
-    Fabric IP: < IP where Contrail API server is running >
-    Fabric Port: 8082
-```
-#### Contrail Message Queue
-NOTE: If there are more that one nodes running message queue, each node will need an independent Link Local Service.
-```
-    Service IP Address: < Service IP for the node where message queue is running >
-    Service Port: 5672
-    Fabric IP: < IP where message queue is running >
-    Fabric Port: 5672
-```
-
-#### Contrail Config/VNC Database
-NOTE: If there are more that one nodes running VNC DB, each node will need an independent Link Local Service.
-```
-    Service IP Address: < Service IP for the node where vnc db is running >
-    Service Port: 9161
-    Fabric IP: < IP where vnc db is running >
-    Fabric Port: 9161
-```
-
-#### Contrail Analytics
-NOTE: If there are more that one nodes running Contrail Analystics, each node will need an independent Link Local Service.
-```
-    Service IP Address: < Service IP for the node where contrail analytics is running >
-    Service Port: 8086
-    Fabric IP: < IP where contrail analytics is running >
-    Fabric Port: 8086
-```
-
-#### Openstack Keystone
-NOTE: If there are more that one nodes running Openstack-Keystone, each node will need an independent Link Local Service.
-```
-    Service IP Address: < Service IP for the node where keystone is running >
-    Service Port: 35357
-    Fabric IP: < IP where keystone is running >
-    Fabric Port: 35357
-```
-
-### Vrouter
-NOTE: ONLY ONE LINK LOCAL SERVICE IS REQUIRED FOR VROUTER ACCESS (regardless of the number of compute nodes)
-This single Link Local service is sufficient and hence only a single Service IP needs to be reserved for vrouter link local service across the entire openstack cluster.
-```
-    Service IP Address: < Service IP for vrouter >
-    Service Port: 9091
-    Fabric IP: 127.0.0.1
-    Fabric Port: 9091
-```
 
 ### Step 6
 Create the Contrail-Kubernetes cluster.
@@ -470,6 +415,5 @@ kube-proxy-bbsc4                    1/1       Running   0          14m
 kube-proxy-n7pcs                    1/1       Running   0          13m
 kube-scheduler-k8s-5-c-1            1/1       Running   3          13m
 ```
-
 
 
