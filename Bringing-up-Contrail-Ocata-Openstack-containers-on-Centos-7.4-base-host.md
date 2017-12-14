@@ -5,31 +5,18 @@ This page describes the steps involved in bringing up the Openstack Containers p
 The steps given below assume a **Centos 7.4** base host. 
 
 1. `yum install -y epel-release `
-2. This step is required because the kolla playbooks will try to install version 1.13.1 of docker-engine which is required for the kolla open stack containers to function. This version is not available in the usual centos repos:
-```shell
-    cat >/etc/yum.repos.d/docker.repo <<-EOF
-    [dockerrepo]
-    name=Docker Repository
-    baseurl=https://yum.dockerproject.org/repo/main/centos/7
-    enabled=1
-    gpgcheck=1
-    gpgkey=https://yum.dockerproject.org/gpg
-    EOF
-```
+
 3. Install Ansible 2.3 (centos by default will install 2.4 which does not work with kolla playbooks). Also the kolla playbooks require version 2.8 or greater of the jinja2 library.
 ```shell
     yum install centos-release-openstack-ocata
-    yum -y install python-pip
-    yum -y install python-devel libffi-devel gcc openssl-devel
-    pip install --upgrade pip
-    pip install ansible==2.3.1.0
-    pip install oslo_config
+    yum -y install ansible-2.3.1.0
+    yum -y install python-oslo-config
 ```
 4. This is required for "keepalived" to work:
 ```shell
     modprobe ip_vs
 ```
-5. `git clone https://github.com/Juniper/contrail-ansible.git`
+5. `git clone https://github.com/Juniper/contrail-kolla-ansible.git`
 
 # Setting required parameters in the inventory
 1. Create the passwords.yml and the globals.yml file as below:
