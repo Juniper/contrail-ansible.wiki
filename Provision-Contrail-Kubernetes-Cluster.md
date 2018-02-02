@@ -423,6 +423,8 @@ The following link-local services will be created:
 Create the Contrail-Kubernetes cluster.
 
 Copy over the yaml file to the kubernetes master node and invoke "kubectl create" on it.
+The yaml files can be downloaded here:
+https://github.com/Juniper/contrail-docker/tree/master/kubernetes/manifests
 There are two flavors of yaml files:
 ```
 contrail-host-cantos-nested.yml  <--- If the Kubernetes cluster is running on Centos
@@ -452,4 +454,3 @@ kube-proxy-bbsc4                    1/1       Running   0          14m
 kube-proxy-n7pcs                    1/1       Running   0          13m
 kube-scheduler-k8s-5-c-1            1/1       Running   3          13m
 ```
-
