@@ -25,9 +25,11 @@ Please ensure that the following prerequisites are met, for a successful provisi
   
   Provisioning a Nested Kubernetes Cluster is a three step process:
 
-  Step 1. Create link-local services in the Contrail-Openstack cluster.
-  Step 2. Generate single yaml file to create Contrail-k8s cluster.
-  Step 3. Instantiate Contrail-k8s cluster.
+  ***Step 1. Create link-local services in the Contrail-Openstack cluster.***
+
+  ***Step 2. Generate single yaml file to create Contrail-k8s cluster.***
+
+  ***Step 3. Instantiate Contrail-k8s cluster.***
 
 ## Create link-local services
 
@@ -119,6 +121,7 @@ cd <your contrail-container-build-repo>/kubernetes/manifests
 Step 4:
 
 Copy over the output (or file) generated from Step(3) to the master node in your kubernetes cluster.
+
 
   The following ansible play will install Contrail-Kubernetes cluster.
   
