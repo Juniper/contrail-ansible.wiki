@@ -85,7 +85,25 @@ The following link-local services should be created:
 | VRouter-192.168.1.400 | 10.10.10.6 | 9091 | 127.0.0.1 | 9091 |
 | VRouter-192.168.1.500 | 10.10.10.7 | 9091 | 127.0.0.1 | 9091 |
 
-## Generate single yaml file
+## Generate yaml file
+
+Contrail components will be installed on the Kubernetes cluster as pods.
+The config to create these Pods in K8s is encoded in a yaml file.
+These file can be generated as follows:
+
+Step 1: Clone contrail-container-build repo in any server of your choice.
+```
+git clone https://github.com/Juniper/contrail-container-builder.git
+```
+
+Step 2: Set parameters in common.env
+Populate common.env file in the top directory of the cloned contrail-container-builder repo, with info corresponding to you cluster and environment.
+
+For you reference, please find a sample common.env file with absolute and bare minimum configurations here:
+
+https://github.com/Juniper/contrail-container-builder/blob/master/kubernetes/sample_config_files/common.env.sample.nested_mode
+
+
   The following ansible play will install Contrail-Kubernetes cluster.
   
   **ansible-playbook -i inventory/my-inventory site.yml**
