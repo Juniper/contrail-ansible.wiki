@@ -92,7 +92,7 @@ The following link-local services should be created:
 Contrail components will be installed on the Kubernetes cluster as pods.
 The config to create these Pods in K8s is encoded in a yaml file.
 
-These file can be generated as follows:
+This file can be generated as follows:
 
 Step 1: 
 
