@@ -1,26 +1,10 @@
-Contrail-ansible can be used to provision Contrail-Kubernetes cluster.
+Nested mode is when Contrail provides networking for a Kubernetes cluster that is provisioned on an Contail-Openstack cluster. Contrail components are shared between the two clusters.
 
-This repo exposes a site.yml playbook that has the requisite roles and tasks to provision a fully functional Contrail-kubernetest cluster.
-
-The inventory files in this repo expose all required knobs and levers required by the playbook to provision the cluster. We recommend directory based inventory file mechanism for provisioning.
-
-NOTE: The scope of contrail-ansible will only be to provision contrail part of our Kubernetes solution. The Kubernetes cluster itself should be provisioned indepedently, as per guidelines laid out by the kubernetes project.
-
-# __Contrail-Kubernetes cluster - Supported Modes__
-
-There are two modes in which Contrail-Kubernetes solution can be provisioned:
-
-*  **Bare-Metal Contrail-Kubernetes cluster**
-   In this mode, Contrail provides networking to bare-metal Kubernetes cluster. Contrail components are provisioned and dedicated to the management of this cluster.
-
-*  **Nested Contrail-Kubernetes cluster**
-  In this mode, Contrail provides networking for a Kubernetes cluster that is provisioned on an Contail-Openstack cluster.
-Contrail components are shared between the two clusters. Ansible will only provision Contrail components that directly interface with Kubernetes api server. All other Contrail components are shared between Openstack and Kubernetes clusters.
 # __Prerequisites__
 
-Please ensure that the following prerequisites are met, for a successful provisioning of Contrail-Kubernetes cluster.
+Please ensure that the following prerequisites are met, for a successful provisioning of Nested Contrail-Kubernetes cluster.
 
-1.   Installed and running Kubernetes cluster.
+1.  Installed and running Kubernetes cluster.
 
     A kubernetes cluster should be installed and available. 
     User is free to follow any installation method of their choice. 
