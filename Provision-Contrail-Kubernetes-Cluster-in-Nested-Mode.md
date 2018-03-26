@@ -8,7 +8,7 @@ Please ensure that the following prerequisites are met, for a successful provisi
    This cluster should be based on Contrail 5.0 release 
 
 2. Installed and running Kubernetes cluster on Virtual Machines created on Contrail Openstack cluster.
-   A kubernetes cluster should be installed and available. User is free to follow any installation method of their choice. 
+   User is free to follow any installation method of their choice. 
 
    a. The Kubernetes cluster should consist of a Kubernetes master node and atleast one Kubernetes worker node. We do not support a tainted Kubernetes master i.e a mode where worker pods can be scheduled on kubernetes master node.
 
