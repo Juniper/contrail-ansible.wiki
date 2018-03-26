@@ -133,6 +133,7 @@ kubectl apply -f nested-contrail.yml
 You will see the following pods running in the "kube-system" namespace:
 
 contrail-kube-manager-xxxxxx          --> This is the manager that acts as conduit between kubernetes and openstack clusters.
+
 contrail-kubernetes-cni-agent-xxxxx   --> This installs and configures Contrail CNI on kubernetes nodes.
 
 ```
@@ -141,6 +142,14 @@ NAME                                  READY     STATUS    RESTARTS   AGE
 contrail-kube-manager-lcjbc           1/1       Running   0          3d
 contrail-kubernetes-cni-agent-w8shc   1/1       Running   0          3d
 ```
+
+*** Now you are ready to created workloads on the Kubernetes cluster ***
+
+
+
+
+
+
 "contrail-kube-manager-xxxxxx" running on the master node.
 ```
 root@k8s:~# kubectl get pods -n kube-system
