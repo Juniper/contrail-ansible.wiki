@@ -25,11 +25,11 @@ Please ensure that the following prerequisites are met, for a successful provisi
   
   Provisioning a Nested Kubernetes Cluster is a three step process:
 
-  ***Step 1. Create link-local services in the Contrail-Openstack cluster.***
+  ***1. Create link-local services in the Contrail-Openstack cluster.***
 
-  ***Step 2. Generate single yaml file to create Contrail-k8s cluster.***
+  ***2. Generate single yaml file to create Contrail-k8s cluster.***
 
-  ***Step 3. Instantiate Contrail-k8s cluster.***
+  ***3. Instantiate Contrail-k8s cluster.***
 
 ## Create link-local services
 
@@ -115,13 +115,40 @@ Generate the yaml file as following in your shell:
 ```
 cd <your contrail-container-build-repo>/kubernetes/manifests
 
-./resolve-manifest.sh contrail-kubernetes-nested.yaml  > my-nested-pods.yml
+./resolve-manifest.sh contrail-kubernetes-nested.yaml  > nested-contrail.yml
 ```
 
 Step 4:
 
 Copy over the output (or file) generated from Step(3) to the master node in your kubernetes cluster.
 
+## Instantiate Contrail-k8s cluster
+
+Create a contrail components as pods on the kubernetes cluster, as follows:
+
+```
+kubectl apply -f nested-contrail.yml
+```
+
+You will see the following pods running in the "kube-system" namespace:
+
+contrail-kube-manager-xxxxxx          --> This is the manager that acts as conduit between kubernetes and openstack clusters.
+contrail-kubernetes-cni-agent-xxxxx   --> This installs and configures Contrail CNI on kubernetes nodes.
+
+```
+root@k8s:~# kubectl get pods -n kube-system
+NAME                                  READY     STATUS    RESTARTS   AGE
+contrail-kube-manager-lcjbc           1/1       Running   0          3d
+contrail-kubernetes-cni-agent-w8shc   1/1       Running   0          3d
+```
+"contrail-kube-manager-xxxxxx" running on the master node.
+```
+root@k8s:~# kubectl get pods -n kube-system
+NAME                                  READY     STATUS    RESTARTS   AGE
+contrail-kube-manager-lcjbc           1/1       Running   0          3d
+```
+
+2. 
 
   The following ansible play will install Contrail-Kubernetes cluster.
   
