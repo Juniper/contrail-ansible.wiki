@@ -11,17 +11,11 @@ Please ensure that the following prerequisites are met, for a successful provisi
    A kubernetes cluster should be installed and available. 
    User is free to follow any installation method of their choice. 
 
-   a. The Kubernetes cluster should consist of a Kubernetes master node and
-      atleast one Kubernetes worker node. We do not support a tainted Kubernetes
-      master i.e a mode where worker pods can be scheduled on kubernetes master node.
+   a. The Kubernetes cluster should consist of a Kubernetes master node and atleast one Kubernetes worker node. We do not support a tainted Kubernetes master i.e a mode where worker pods can be scheduled on kubernetes master node.
 
-   b. Kubelet running on the Kubernetes master should NOT be configured with
-
-      network plugin.
+   b. Kubelet running on the Kubernetes master should NOT be configured with network plugin.
     
-      Ensure that Kubelet running on the kubernetes master node is not run with
-    network plugin options. If kubelet is running with network plugin option,
-    then:
+      Ensure that Kubelet running on the kubernetes master node is not run with network plugin options. If kubelet is running with network plugin option, then:
 
     a. disable/comment out the KUBELET_NETWORK_ARGS option in the configuration file:
 
