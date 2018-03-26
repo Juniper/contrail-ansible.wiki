@@ -2,7 +2,7 @@ In Non-nested mode Kubernetes cluster is provisioned side by side with Openstack
 
 # __Prerequisites__
 
-1. Installed and running Contrail Openstack cluster on either Bare Metal server or (Virtual Machine).
+1. Installed and running Contrail Openstack cluster on either Bare Metal server (or Virtual Machine).
    This cluster should be based on Contrail 5.0 release.
 
 2. Installed and running Kubernetes cluster on same Bare Metal server (or Virtual Machine) as used in step 1.
