@@ -16,9 +16,10 @@ Please ensure that the following prerequisites are met, for a successful provisi
       master i.e a mode where worker pods can be scheduled on kubernetes master node.
 
    b. Kubelet running on the Kubernetes master should NOT be configured with
+
       network plugin.
     
-    Ensure that Kubelet running on the kubernetes master node is not run with
+      Ensure that Kubelet running on the kubernetes master node is not run with
     network plugin options. If kubelet is running with network plugin option,
     then:
 
