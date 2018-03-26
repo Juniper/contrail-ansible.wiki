@@ -35,7 +35,7 @@ A nested kubernetes cluster is managed by the same contrail control processes th
 
 To configure a Link Local Service, we need a Service IP and Fabric IP. Fabric IP is the node IP on which the contrail processes are running on. Service IP(along with port number) is used by data plane to identify the fabric ip/node. Service IP is required to be a unique and unused IP in the entire openstack cluster. **For each node of the openstack cluster, one service IP should be identified.**
 
-NOTE: The user is responsible to configure these Link Local Services via Contrail GUI.
+***NOTE: The user is responsible to configure these Link Local Services via Contrail GUI.***
 
 The following are the Link Local Services are required:
 
@@ -69,7 +69,7 @@ This cluster is made of 7 nodes. We will allocate 7 unused IP's for these nodes:
 192.168.1.400  --> 10.10.10.6
 192.168.1.500  --> 10.10.10.7
 ```
-The following link-local services will be created:
+The following link-local services should be created:
 
 | LL Service Name | Service IP  | Service Port | Fabric IP | Fabric Port |
 | --- | --- | --- | --- | --- |
