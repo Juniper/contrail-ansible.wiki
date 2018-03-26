@@ -4,19 +4,19 @@ Nested mode is when Contrail provides networking for a Kubernetes cluster that i
 
 Please ensure that the following prerequisites are met, for a successful provisioning of Nested Contrail-Kubernetes cluster.
 
-1.  Installed and running Kubernetes cluster.
+1. Installed and running Contrail Openstack cluster.
+   This cluster should be based on Contrail 5.0 release 
 
-    A kubernetes cluster should be installed and available. 
-    User is free to follow any installation method of their choice. 
+2. Installed and running Kubernetes cluster on Virtual Machines created on Contrail Openstack cluster.
+   A kubernetes cluster should be installed and available. 
+   User is free to follow any installation method of their choice. 
 
-2.   Kubernetes cluster should have atleast one worker Node.
+   a. The Kubernetes cluster should consist of a Kubernetes master node and
+      atleast one Kubernetes worker node. We do not support a tainted Kubernetes
+      master i.e a mode where worker pods can be scheduled on kubernetes master node.
 
-    The Kubernetes cluster should consist of a Kubernetes master node and
-    atleast one Kubernetes worker node. We do not support a tainted Kubernetes
-    master i.e a mode where worker pods can be scheduled on kubernetes master node.
- 
-3.   Kubelet running on the Kubernetes master should NOT be configured with
-    network plugin.
+   b. Kubelet running on the Kubernetes master should NOT be configured with
+      network plugin.
     
     Ensure that Kubelet running on the kubernetes master node is not run with
     network plugin options. If kubelet is running with network plugin option,
