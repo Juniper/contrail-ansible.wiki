@@ -25,9 +25,9 @@ Please ensure that the following prerequisites are met, for a successful provisi
   
   Provisioning a Nested Kubernetes Cluster is a three step process:
 
-  1. Create link-local services in the Contrail-Openstack cluster.
-  2. Generate single yaml file to create Contrail-k8s cluster.
-  3. Instantiate Contrail-k8s cluster.
+  Step 1. Create link-local services in the Contrail-Openstack cluster.
+  Step 2. Generate single yaml file to create Contrail-k8s cluster.
+  Step 3. Instantiate Contrail-k8s cluster.
 
 ## Create link-local services
 
