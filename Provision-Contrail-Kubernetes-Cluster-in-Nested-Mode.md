@@ -19,7 +19,18 @@ Please ensure that the following prerequisites are met, for a successful provisi
        /etc/systemd/system/kubelet.service.d/10-kubeadm.conf
 
        Restart kubelet service:
-       systemctl daemon-reload; systemctl restart kubelet.service       
+       systemctl daemon-reload; systemctl restart kubelet.service    
+
+   c. /etc/hosts of all kubernetes nodes have entries for each node of your Kubernetes cluster.
+```
+      Example: 
+          If you nodes names are master1 (IP: x.x.x.x), minion1 (IP: y.y.y.y) and minion2 (IP: z.z.z.z)
+          /etc/hosts should have entries:
+
+          x.x.x.x master1
+          y.y.y.y minion1
+          z.z.z.z minion2
+```
 ```
 # __Provision__
   
