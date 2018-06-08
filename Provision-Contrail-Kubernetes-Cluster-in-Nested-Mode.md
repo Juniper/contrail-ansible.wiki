@@ -20,6 +20,7 @@ Please ensure that the following prerequisites are met, for a successful provisi
 
        Restart kubelet service:
        systemctl daemon-reload; systemctl restart kubelet.service    
+```
 
    c. /etc/hosts of all kubernetes nodes have entries for each node of your Kubernetes cluster.
 ```
