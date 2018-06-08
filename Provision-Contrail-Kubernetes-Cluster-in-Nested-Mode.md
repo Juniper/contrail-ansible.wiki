@@ -53,6 +53,8 @@ The following are the Link Local Service is required:
 | --- | --- | --- | --- | --- |
 | VRouter             | < Service IP for the running node > | 9091 | 127.0.0.1 | 9091 |
 
+NOTE: Fabric IP is 127.0.0.1, as our intent is to make CNI talk to Vrouter on its underlay node.
+
 ####Example:
 
 The following link-local services should be created:
