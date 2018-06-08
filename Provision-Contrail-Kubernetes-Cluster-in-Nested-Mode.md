@@ -61,9 +61,9 @@ The following link-local services should be created:
 
 | LL Service Name | Service IP  | Service Port | Fabric IP | Fabric Port |
 | --- | --- | --- | --- | --- |
-| <Name > | 10.10.10.5 | 9091 | 127.0.0.1 | 9091 |
+| K8s-cni-to-agent | 10.10.10.5 | 9091 | 127.0.0.1 | 9091 |
 
-Here 10.10.10.5 is the Service IP that was chosen by user. This can be any unused
+NOTE: Here 10.10.10.5 is the Service IP that was chosen by user. This can be any unused
 IP in the cluster. This IP is primarily used to identify link local traffic and has no
 other signifance.
 
