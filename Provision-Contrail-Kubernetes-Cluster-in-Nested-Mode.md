@@ -22,7 +22,7 @@ Please ensure that the following prerequisites are met, for a successful provisi
        systemctl daemon-reload; systemctl restart kubelet.service    
 ```
 
-   c. Update /etc/hosts file on your kubernetes master node with entries for each node of your cluster.
+       c. Update /etc/hosts file on your kubernetes master node with entries for each node of your cluster.
 ```
       Example: 
           If you kubernetes cluster is made up of three nodes:
