@@ -34,7 +34,6 @@ Please ensure that the following prerequisites are met, for a successful provisi
           y.y.y.y minion1
           z.z.z.z minion2
 ```
-```
 # __Provision__
   
   Provisioning a Nested Kubernetes Cluster is a three step process:
