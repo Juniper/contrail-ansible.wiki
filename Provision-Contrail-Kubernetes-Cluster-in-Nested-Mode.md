@@ -43,7 +43,7 @@ Fabric SNAT feature should be enabled on the Virtual Network of the Virtual Mach
 
 Step 2: Create one Link Local Service for CNI to communicate with its Vrouter
 
-To configure a Link Local Service, we need a Service IP and Fabric IP. Fabric IP is the node IP on which the contrail processes are running on. Service IP(along with port number) is used by data plane to identify the fabric ip/node. Service IP is required to be a unique and unused IP in the entire openstack cluster. 
+To configure a Link Local Service, we need a Service IP and Fabric IP. Fabric IP is the node IP on which the vrouter agent of the minion is running. Service IP(along with port number) is used by data plane to identify the fabric ip/node. Service IP is required to be a unique and unused IP in the entire openstack cluster. 
 
 ***NOTE: The user is responsible to configure these Link Local Services via Contrail GUI.***
 
