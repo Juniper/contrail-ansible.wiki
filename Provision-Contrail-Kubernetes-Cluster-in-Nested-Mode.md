@@ -22,11 +22,13 @@ Please ensure that the following prerequisites are met, for a successful provisi
        systemctl daemon-reload; systemctl restart kubelet.service    
 ```
 
-   c.  Update /etc/hosts file on **all** kubernetes nodes with entries for each node of your cluster.
+   c.  Update /etc/hosts file on your kubernetes master node with entries for each node of your cluster.
 ```
       Example: 
-          If you nodes names are master1 (IP: x.x.x.x), minion1 (IP: y.y.y.y) and minion2 (IP: z.z.z.z)
-          /etc/hosts should have entries:
+          If you kubernetes cluster is made up of three nodes:
+          master1 (IP: x.x.x.x), minion1 (IP: y.y.y.y) and minion2 (IP: z.z.z.z)
+
+          /etc/hosts on the kubernetes master node should have the following entries:
 
           x.x.x.x master1
           y.y.y.y minion1
