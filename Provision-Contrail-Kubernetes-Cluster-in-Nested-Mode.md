@@ -37,6 +37,35 @@ A nested kubernetes cluster is managed by the same contrail control processes th
 
 ### Option 1: Fabric SNAT + Link Local (Preferred)
 
+Step 1: Enable Fabric SNAT on the Virtual Network of the VM's
+
+Fabric SNAT feature should be enabled on the Virtual Network of the Virtual Machine's on which Kubernetes Master and Minions are running.
+
+Step 2: Create one Link Local Service for CNI to communicate with its Vrouter
+
+To configure a Link Local Service, we need a Service IP and Fabric IP. Fabric IP is the node IP on which the contrail processes are running on. Service IP(along with port number) is used by data plane to identify the fabric ip/node. Service IP is required to be a unique and unused IP in the entire openstack cluster. 
+
+***NOTE: The user is responsible to configure these Link Local Services via Contrail GUI.***
+
+The following are the Link Local Service is required:
+
+| Contrail Process | Service IP  | Service Port | Fabric IP | Fabric Port |
+| --- | --- | --- | --- | --- |
+| VRouter             | < Service IP for the running node > | 9091 | 127.0.0.1 | 9091 |
+
+####Example:
+
+The following link-local services should be created:
+
+| LL Service Name | Service IP  | Service Port | Fabric IP | Fabric Port |
+| --- | --- | --- | --- | --- |
+| <Name > | 10.10.10.5 | 9091 | 127.0.0.1 | 9091 |
+
+Here 10.10.10.5 is the Service IP that was chosen by user. This can be any unused
+IP in the cluster. This IP is primarily used to identify link local traffic and has no
+other signifance.
+
+
 ### Option 2: Link Local Only
 
 To configure a Link Local Service, we need a Service IP and Fabric IP. Fabric IP is the node IP on which the contrail processes are running on. Service IP(along with port number) is used by data plane to identify the fabric ip/node. Service IP is required to be a unique and unused IP in the entire openstack cluster. **For each node of the openstack cluster, one service IP should be identified.**
